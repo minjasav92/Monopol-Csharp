@@ -8,6 +8,8 @@ namespace LogIn
     public class Igrac
     {
         string ime;
+        bool uZtvoru;
+        int kruguZatovru;
         string figurica;
         Image slikaFigurice;
         int indexIgraca;
@@ -15,20 +17,19 @@ namespace LogIn
         static int brojIgraca = 0;
         int novac;
         List<Polje> nekretnine;
-        public Igrac(string ime, string figurica, Image slikaFigurice)
+        List<Kartica> Kartice;
+    
+        public Igrac(string ime, string figurica, Image slikaFigurice, bool uZtvoru)
         {
             this.ime = ime;
             this.figurica = figurica;
             this.slikaFigurice = slikaFigurice;
             indexIgraca = ++brojIgraca;
             novac = 1500;
+            this.uZtvoru = false;
+            this.kruguZatovru= 0;
         }
-        public Igrac(string ime)
-        {
-            this.ime = ime;
-            indexIgraca = ++brojIgraca;
-            novac = 1500;
-        }
+     
         public string Figurica
         {
             get { return figurica; }
@@ -56,11 +57,14 @@ namespace LogIn
         }
         public Polje TrenutnoPolje { get { return trenutnoPolje; } set { trenutnoPolje = value; } }
         public int Novac { get { return novac; } set { novac = value; } }
-        public void KupiPolje(Polje polje)
+        public bool UZatvoru { get; set; }
+        public int TuroviUZatvoru { get; set; }
+        public bool KupiPolje(Polje polje)
         {
             if (novac < polje.Cena)
             {
-                throw new Exception("Nemate dovoljno novca!");
+                
+                return false;
             }
             novac -= polje.Cena;
             if(nekretnine == null)
@@ -69,6 +73,8 @@ namespace LogIn
             }
             nekretnine.Add(polje);
             polje.Vlasnik = this;
+            return true;
         }
+
     }
 }

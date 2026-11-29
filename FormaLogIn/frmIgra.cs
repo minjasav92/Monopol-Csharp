@@ -11,6 +11,7 @@ namespace LogIn
 
     public partial class frmIgra : Form
     {
+
         List<Igrac> igraci = new List<Igrac>();
         Point[] polja = new Point[40];
         int kocka1 = 1;
@@ -21,14 +22,14 @@ namespace LogIn
         int preostaliKoraci;
         int kolikoDuplih = 0;
         List<Polje> poljaTable = new List<Polje>();//NOVO
+        List<Kartica> sanse = new List<Kartica>();
+        List<Kartica> drzavnablg = new List<Kartica>();
+        Queue<Kartica> sansezaIgru = new Queue<Kartica>();
+        Queue<Kartica> drzavnazaIgru = new Queue<Kartica>();
 
-        public frmIgra() : this(new List<Igrac>())
-        {
-        } //sta je ovo? jel sme da se brise?
-        //NE YASTO STO TI JE TO KONSTRUKTOR KOJI NE PRIMA NISTA VEC PROSLEDJUJE NOVU PRAYNU LISTU DA JE POPUNI 
 
         public frmIgra(List<Igrac> igraci)
-        {//OVAJ KONSTRUKTOR PRIMA LISTU IGRACA
+        {
             InitializeComponent();
             this.igraci = igraci;
 
@@ -39,6 +40,11 @@ namespace LogIn
 
         private void btnKocke_Click(object sender, EventArgs e)
         {
+            Igrac igrac = igraci[naPotezu];
+            if (igrac.UZatvoru)
+            {
+                //treb dodati
+            }
             btnKocke.Enabled = false;
             brojPromena = 0;
             tmrKocka.Start();
@@ -48,8 +54,11 @@ namespace LogIn
         private void frmIgra_Load(object sender, EventArgs e)
         {
             NapraviPolja();
+            NapraviBlagajinu();
+            NapraviSanse();
             pbxKocka1.Refresh();
             pbxKocka2.Refresh();
+
 
             //polja na donjoj strani, s desna na levo
             int x = 1;
@@ -108,6 +117,7 @@ namespace LogIn
             Igrac igrac = igraci[naPotezu];
             igrac.Pozicija = (igrac.Pozicija + 1) % 40;
             igraci[naPotezu].TrenutnoPolje = poljaTable[igrac.Pozicija];
+            if (igrac.Pozicija == 0) igrac.Novac += 200;
             PostaviFiguricu(igrac);
             preostaliKoraci--;
 
@@ -118,6 +128,7 @@ namespace LogIn
                     igraci[naPotezu].TrenutnoPolje = poljaTable[10];//zatvor
                     igraci[naPotezu].Pozicija = 10;
                     PostaviFiguricu(igraci[naPotezu]);
+                    igraci[naPotezu].UZatvoru = true;
                     kocka1 = kocka1 + kocka2;//da ne bi bile iste da bi presao na sledeceg igraca
                 }
                 tmrKretanje.Stop();
@@ -183,6 +194,7 @@ namespace LogIn
             {
                 tmrKocka.Stop();
                 btnKocke.Enabled = true;
+                //mozda bolej iskoristiti obradi Bacanje zbog zatvora i ostlih stvari
                 PomeriIgraca(kocka1 + kocka2);
             }
         }
@@ -197,20 +209,39 @@ namespace LogIn
         }
         void ProveraPolja() //razdvojila sam metodu KrajPoteza zbog onog gore, da ne nestane odmah sve kad se pomeri figurica nego tek kad krene sledeci igrac
         {
-            // Dodati sta treba - ako je stao na neko polje itd...
-            if (igraci[naPotezu].TrenutnoPolje.Vlasnik == null && igraci[naPotezu].TrenutnoPolje.Vrsta == "Nekretnina")
+            Igrac igrac = igraci[naPotezu];
+            Polje polje = igrac.TrenutnoPolje;
+            if (polje.Indeks == 30)            // IDI U ZATVOR
             {
-                DialogResult r = MessageBox.Show(
-                    $"Zelite li da kupite ovu nekretninu? ({igraci[naPotezu].TrenutnoPolje.Naziv})",
-                    "KUPOVINA",
-                    MessageBoxButtons.YesNo,
-                    MessageBoxIcon.Question
-                    );
-                if (r == DialogResult.Yes)
-                {
-                    igraci[naPotezu].KupiPolje(igraci[naPotezu].TrenutnoPolje);
-                }
-                else { }//ovde ce biti licitacija
+                PosaljiUZatvor(igrac);
+                return;
+            }
+            switch (polje.Vrsta) {
+                case "Nekretnina":
+                case "Stanica":
+                    if (polje.Vlasnik == null)
+                    {
+                        DialogResult r = MessageBox.Show(
+                            $"Želite li da kupite {polje.Naziv} za {polje.Cena}?",
+                            "KUPOVINA",
+                            MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                        if (r == DialogResult.Yes && !igrac.KupiPolje(polje))
+                            MessageBox.Show("Nemate dovoljno novca!");
+                    }
+                    else if (polje.Vlasnik != igrac)
+                    {
+
+                    }
+                    break;
+                case "Kazna":
+                    igrac.Novac += polje.Cena;       // Cena je već negativna (-150)
+                    break;
+                case "Šansa":
+                    IzvuciKarticu(igrac, sansezaIgru, "Šansa");
+                    break;
+                case "Državna Blagajna":
+                    IzvuciKarticu(igrac, drzavnazaIgru, "Državna blagajna");
+                    break;
             }
         }
         void KrajPoteza()
@@ -240,7 +271,7 @@ namespace LogIn
             poljaTable.Add(new Polje(9, "TRG ZVONKO BOGDANA", "Nekretnina", 120));
             poljaTable.Add(new Polje(10, "POSETA ZATVORU/ZATVOR", "Zatvor", 0));
             poljaTable.Add(new Polje(11, "BLOK KETOVIĆ", "Nekretnina", 140));
-            poljaTable.Add(new Polje(12, "STRUJA", "Nekretnina", 150));
+            poljaTable.Add(new Polje(12, "STRUJA", "Komunalija", 150));
             poljaTable.Add(new Polje(13, "ANA ANŽUJSKA", "Nekretnina", 140));
             poljaTable.Add(new Polje(14, "CARICE SOFIJE", "Nekretnina", 160));
             poljaTable.Add(new Polje(15, "STANICA 207", "Stanica", 200));
@@ -256,7 +287,7 @@ namespace LogIn
             poljaTable.Add(new Polje(25, "STANICA 109", "Stanica", 200));
             poljaTable.Add(new Polje(26, "ULICA DJORDJA VUKLJE", "Nekretnina", 260));
             poljaTable.Add(new Polje(27, "MOST JOVANA ANTOVIĆA", "Nekretnina", 260));
-            poljaTable.Add(new Polje(28, "GRADSKI VODOVOD", "Nekretnina", 150));//
+            poljaTable.Add(new Polje(28, "GRADSKI VODOVOD", "Komunalija", 150));//
             poljaTable.Add(new Polje(29, "BLOK IVANA", "Nekretnina", 280));
             poljaTable.Add(new Polje(30, "IDI U ZATVOR", "Zatvor", 0));
             poljaTable.Add(new Polje(31, "TOPOVI PUKOVNIKA MIHAJLA", "Nekretnina", 300));
@@ -270,13 +301,180 @@ namespace LogIn
             poljaTable.Add(new Polje(39, "BULEVAR KRALJICE MIONE", "Nekretnina", 400));
 
         }
+        Queue<Kartica> PomesajKarte(List<Kartica> x) {
+            x.Shuffle();
+            Queue<Kartica> q = new Queue<Kartica>();
+            for (int i = 0; i < x.Count; i++)
+            {
+                q.Enqueue(x[i]);
+            }
+            return q;
+        }
+        void NapraviBlagajinu() {
+            drzavnablg.Add(new Kartica("Idite na START. Naplatite 200.", "novopolje", 0));
+            drzavnablg.Add(new Kartica("Izlaz iz zatvora besplatno. Karta se čuva dok vam ne zatreba.", "freeizzatvora", 0));
+            drzavnablg.Add(new Kartica("Idite u zatvor. Ne prolazite kroz START, ne naplaćujete 200.", "zatvor", 10));
+            drzavnablg.Add(new Kartica("Školarina: platite 50.", "novac", -50));
+            drzavnablg.Add(new Kartica("Popravka ulica: 40 po kući, 115 po hotelu.", "popravke", 40));
+            drzavnablg.Add(new Kartica("Bolnički troškovi: platite 100.", "novac", -100));
+            drzavnablg.Add(new Kartica("Lekarski pregled: platite 50.", "novac", -50));
+            drzavnablg.Add(new Kartica("Osvojili ste drugu nagradu na izboru za lepotu. Primite 10.", "novac", 10));
+            drzavnablg.Add(new Kartica("Greška banke u vašu korist. Naplatite 200.", "novac", 200));
+            drzavnablg.Add(new Kartica("Prodaja akcija, dobijate 50.", "novac", 50));
+            drzavnablg.Add(new Kartica("Savetodavna naknada. Primite 25.", "novac", 25));
+            drzavnablg.Add(new Kartica("Vaš je rođendan. Naplatite 10 od svakog igrača.", "uzmiteodsvih", 10));
+            drzavnablg.Add(new Kartica("Nasledili ste 100.", "novac", 100));
+            drzavnablg.Add(new Kartica("Povraćaj poreza na dohodak. Naplatite 20.", "novac", 20));
+            drzavnablg.Add(new Kartica("Dospeva životno osiguranje. Naplatite 100.", "novac", 100));
+            drzavnablg.Add(new Kartica("Dospeva fond za odmor. Primite 100.", "novac", 100));
+            drzavnazaIgru = PomesajKarte(drzavnablg);
+        }
+        void NapraviSanse() {
+            sanse.Add(new Kartica("Idite na najbližu komunalnu uslugu. Ako nema vlasnika, možete je kupiti. Ako ima, bacite kockice i platite 10 puta bačeni broj.", "najblizakomunalija", 0));
+            sanse.Add(new Kartica("Idite na najbližu stanicu. Ako nema vlasnika, možete je kupiti. Ako ima, plaćate duplu kiriju.", "najblizastanica", 0));
+            sanse.Add(new Kartica("Idite na najbližu stanicu. Ako nema vlasnika, možete je kupiti. Ako ima, plaćate duplu kiriju.", "najblizastanica", 0));
+            sanse.Add(new Kartica("Idite na Avenija cara Pavela. Ako prođete START, podignite 200.", "novopolje", 24));
+            sanse.Add(new Kartica("Idite na START, podigite 200.", "novopolje", 0));
+            sanse.Add(new Kartica("Idite na Blok Ketović. Ako prođete START, naplatite 200.", "novopolje", 11));
+            sanse.Add(new Kartica("Idite na Bulevar kraljice Mione.", "novopolje", 39));
+            sanse.Add(new Kartica("Otputujte do Glavne stanice 110. Ako prođete START, naplatite 200.", "novopolje", 5));
+            sanse.Add(new Kartica("Vratite se tri polja unazad.", "pomeri", -3));
+            sanse.Add(new Kartica("Kazna za brzu vožnju: platite 15.", "kazna", -15));
+            sanse.Add(new Kartica("Izabrani ste za predsednika odbora. Platite svakom igraču 50.", "platisvima", 50));
+            sanse.Add(new Kartica("Opravke na imovini. 25 po kući, 100 po hotelu.", "popravke", 25));//mnozice se  sa 4, jer ne mogu da prosledim oba
+            sanse.Add(new Kartica("Idite u zatvor. Ne prolazite kroz START, ne podizite 200.", "zatvor", 10));
+            sanse.Add(new Kartica("Banka vam isplaćuje 50.", "novac", 50));
+            sanse.Add(new Kartica("Dospeva vaš građevinski zajam. Naplatite 150.", "novac", 150));
+            sanse.Add(new Kartica("Izlaz iz zatvora besplatno. Karta se čuva dok vam ne zatreba.", "freeizzatvora", 0));
+            sansezaIgru = PomesajKarte(sanse);
+        }
         void PrikaziStanjeIgraca()//msm da ovde nesto ne radi lepo kad se prikazuju imena
         {
             lblIspisPoteza.Text = $"Na potezu je: {igraci[naPotezu].Ime}";
             lblIspisNovca.Text = $"Trenutno stanje novca: {igraci[naPotezu].Novac}";
-            if(kocka1==kocka2) lblSledeciIgrac.Text = $"Kockicu baca {igraci[naPotezu].Ime}";
-            else lblSledeciIgrac.Text = $"Kockicu baca {igraci[(naPotezu+1)%igraci.Count].Ime}";
+            if (kocka1 == kocka2) lblSledeciIgrac.Text = $"Kockicu baca {igraci[naPotezu].Ime}";
+            else lblSledeciIgrac.Text = $"Kockicu baca {igraci[(naPotezu + 1) % igraci.Count].Ime}";
         }
+        void ProveriBacanje()
+        {
+            Igrac igrac = igraci[naPotezu];
 
+            if (!igrac.UZatvoru)
+            {
+                PomeriIgraca(kocka1 + kocka2);
+                return;
+            }
+
+            if (kocka1 == kocka2)
+            {
+                MessageBox.Show("Bacili ste dupli broj, izlazite iz zatvora!", "Zatvor");
+                igraci[naPotezu].UZatovru = false;
+                PomeriIgraca(kocka1 + kocka2);
+                return;
+            }
+            igraci[naPotezu].kruguZatovru++;
+            if (igraci[naPotezu].kruguZatovru == 3)
+            {
+                igraci[naPotezu].UZatovru = false;
+                PomeriIgraca(kocka1 + kocka2);
+                return;
+            }
+            MessageBox.Show("Treći put bez duplog broja. Plaćate 50 i izlazite.", "Zatvor");
+            igrac.Novac -= 50;
+            IzadjiIzZatvora(igrac);
+            PomeriIgraca(kocka1 + kocka2);
+             else
+            {
+                MessageBox.Show("Niste bacili dupli broj, ostajete u zatvoru.", "Zatvor");
+                KrajPoteza();
+            }
+        }
+        void PosaljiUZatvor(Igrac igrac)
+        {
+            igrac.Pozicija = 10;
+            igrac.TrenutnoPolje = poljaTable[10];
+            igrac.UZatvoru = true;
+            igrac.kruguZatovru = 0;
+            PostaviFiguricu(igrac);
+         
+        }
+        void IzadjiIzZatvora(Igrac igrac)
+        {
+            igrac.UZatvoru = false;
+            igrac.TuroviUZatvoru = 0;
+        }
+        void IzvuciKarticu(Igrac igrac, Queue<Kartica> x, string naslov) {
+            Kartica karta = x.Dequeue();
+            MessageBox.Show(karta.Tekst, naslov);
+            if (karta.Tip == "freeizzatovra") {
+                igrac.Kartice.Add(karta);
+                return;
+            }
+            PrimeniKartu(karta, igrac);
+        }
+        void PrimeniKartu(Kartica karta, Igrac igrac)
+        {
+            case "novac":
+                igrac.Novac += karta.Vrednost;
+                break;
+            case "kazna":
+                igrac.Novac += karta.Vrednost;
+                break;
+            case "novopolje":
+                NovoPolje(igrac, karta.Vrednost);
+                break;
+            case "pomeri":
+                igrac.Pozicija = (igrac.Pozicija + karta.Vrednost + 40) % 40;
+                igrac.TrenutnoPolje = poljaTable[igrac.Pozicija];
+                PostaviFiguricu(igrac);
+                ProveraPolja();
+                break;
+            case "zatvor":
+                PosaljiUZatvor(igrac);
+                break;
+            case "najblizastanica":
+                NovoPolje(igrac, NajbliziNapred(igrac.Pozicija, "stanica");
+                break;
+            case "najblizakomunalija":
+                NovoPolje(igrac, NajbliziNapred(igrac.Pozicija, "komunalija");
+                break;
+            case "platisvima":
+                foreach (Igrac drugi in igraci)
+                    if (drugi != igrac)
+                    {
+                        drugi.Novac += karta.Vrednost;
+                        igrac.Novac -= karta.Vrednost;
+                    }
+                break;
+            case "uzmiteodsvih":
+                foreach (Igrac drugi in igraci)
+                    if (drugi != igrac)
+                    {
+                        drugi.Novac -= karta.Vrednost;
+                        igrac.Novac += karta.Vrednost;
+                    }
+                break;
+            case "popravke":
+                ///kasnije
+                ///
+                break;
+            }
+        }
+        void NovoPolje(Igrac igrac, int polje)
+        {
+            if (polje < igrac.Pozicija) 
+                igrac.Novac += 200;    
+            igrac.Pozicija = polje;
+            igrac.TrenutnoPolje = poljaTable[polje];
+            PostaviFiguricu(igrac);
+            ProveraPolja();
+        }
+        int NajbliziNapred(int pozicija, string tip)
+        {
+            return //nz 
+                0;
+               
+        }
     }
+
 }

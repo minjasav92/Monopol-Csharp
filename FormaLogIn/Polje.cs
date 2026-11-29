@@ -19,6 +19,8 @@ namespace LogIn
         public int Indeks { get; set; }
         public string Naziv {  get; set; }
         public Igrac Vlasnik { get; set; }
+        public int CenaKucaiHotela { get; set; }
+        
         public Polje (int indeks, string naziv, string vrsta, int cena)
         {
             Indeks = indeks;
