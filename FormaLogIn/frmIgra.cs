@@ -258,7 +258,7 @@ namespace LogIn
         }
         void NapraviPolja() //sta da radim sa vodovom i tim glupostima
         {
-            poljaTable.Add(new Polje(0, "START", "Start", 200));
+            poljaTable.Add(new Polje(0, "IDI", "Start", 200));
 
             poljaTable.Add(new Polje(1, "AVENIJA POPA JOCE", "Nekretnina", 60));
             poljaTable.Add(new Polje(2, "DRŽAVNA BLAGAJNA", "Državna Blagajna", 0));
@@ -302,7 +302,7 @@ namespace LogIn
 
         }
         Queue<Kartica> PomesajKarte(List<Kartica> x) {
-            x.Shuffle();
+            x = x.Shuffle().ToList(); //ne moze samo x.shuffle jer ta metoda vraca nesto slicno novoj listi tipa IEnumerable<Kartica> a ne radi nista nad listom x tkd mora ovako
             Queue<Kartica> q = new Queue<Kartica>();
             for (int i = 0; i < x.Count; i++)
             {
@@ -311,41 +311,41 @@ namespace LogIn
             return q;
         }
         void NapraviBlagajinu() {
-            drzavnablg.Add(new Kartica("Idite na START. Naplatite 200.", "novopolje", 0));
-            drzavnablg.Add(new Kartica("Izlaz iz zatvora besplatno. Karta se čuva dok vam ne zatreba.", "freeizzatvora", 0));
-            drzavnablg.Add(new Kartica("Idite u zatvor. Ne prolazite kroz START, ne naplaćujete 200.", "zatvor", 10));
-            drzavnablg.Add(new Kartica("Školarina: platite 50.", "novac", -50));
-            drzavnablg.Add(new Kartica("Popravka ulica: 40 po kući, 115 po hotelu.", "popravke", 40));
-            drzavnablg.Add(new Kartica("Bolnički troškovi: platite 100.", "novac", -100));
-            drzavnablg.Add(new Kartica("Lekarski pregled: platite 50.", "novac", -50));
-            drzavnablg.Add(new Kartica("Osvojili ste drugu nagradu na izboru za lepotu. Primite 10.", "novac", 10));
-            drzavnablg.Add(new Kartica("Greška banke u vašu korist. Naplatite 200.", "novac", 200));
-            drzavnablg.Add(new Kartica("Prodaja akcija, dobijate 50.", "novac", 50));
-            drzavnablg.Add(new Kartica("Savetodavna naknada. Primite 25.", "novac", 25));
-            drzavnablg.Add(new Kartica("Vaš je rođendan. Naplatite 10 od svakog igrača.", "uzmiteodsvih", 10));
-            drzavnablg.Add(new Kartica("Nasledili ste 100.", "novac", 100));
-            drzavnablg.Add(new Kartica("Povraćaj poreza na dohodak. Naplatite 20.", "novac", 20));
-            drzavnablg.Add(new Kartica("Dospeva životno osiguranje. Naplatite 100.", "novac", 100));
-            drzavnablg.Add(new Kartica("Dospeva fond za odmor. Primite 100.", "novac", 100));
+            drzavnablg.Add(new Kartica("Idi do polja IDI (Uzmi 200)", "novopolje", 0));
+            drzavnablg.Add(new Kartica("IZADJI BESPLATNO IZ ZATVORA. Mozes da cuvas ovu karticu dok ti ne zatreba.", "freeizzatvora", 0));
+            drzavnablg.Add(new Kartica("IDI PRAVO U ZATVOR. Nemoj da prelazis polje IDI, nemoj da uzimas 200.", "zatvor", 10));
+            drzavnablg.Add(new Kartica("Troskovi skolovanja. Plati 50.", "novac", -50));
+            drzavnablg.Add(new Kartica("Treba da platis odrzavanje ulica: plati 40 za svaku kucu i 115 za svaki hotel koji posedujes.", "popravke", 40));
+            drzavnablg.Add(new Kartica("Bolnički troškovi: plati 100.", "novac", -100));
+            drzavnablg.Add(new Kartica("Troskovi lecenja: plati 50.", "novac", -50));
+            drzavnablg.Add(new Kartica("Osvojio si drugu nagradu na izboru lepote. Uzmi 10.", "novac", 10));
+            drzavnablg.Add(new Kartica("Doslo je do greske u banci u tvoju korist. Uzmi 200.", "novac", 200));
+            drzavnablg.Add(new Kartica("Primio si 50 od prodaje akcija.", "novac", 50));
+            drzavnablg.Add(new Kartica("Uzmi 25 kao naknadu za konsultacije.", "novac", 25));
+            drzavnablg.Add(new Kartica("Danas ti je rođendan. Uzmi 10 od svakog igrača.", "uzmiteodsvih", 10));
+            drzavnablg.Add(new Kartica("Nasledio si 100.", "novac", 100));
+            drzavnablg.Add(new Kartica("Dobio si povraćaj poreza. Uzmi 20.", "novac", 20));
+            drzavnablg.Add(new Kartica("Primili ste novac iz fonda za zivotno osiguranje. Uzmite 100.", "novac", 100));
+            drzavnablg.Add(new Kartica("Primili ste novac iz fonda za odmor. Uzmite 100.", "novac", 100));
             drzavnazaIgru = PomesajKarte(drzavnablg);
         }
         void NapraviSanse() {
-            sanse.Add(new Kartica("Idite na najbližu komunalnu uslugu. Ako nema vlasnika, možete je kupiti. Ako ima, bacite kockice i platite 10 puta bačeni broj.", "najblizakomunalija", 0));
-            sanse.Add(new Kartica("Idite na najbližu stanicu. Ako nema vlasnika, možete je kupiti. Ako ima, plaćate duplu kiriju.", "najblizastanica", 0));
-            sanse.Add(new Kartica("Idite na najbližu stanicu. Ako nema vlasnika, možete je kupiti. Ako ima, plaćate duplu kiriju.", "najblizastanica", 0));
-            sanse.Add(new Kartica("Idite na Avenija cara Pavela. Ako prođete START, podignite 200.", "novopolje", 24));
-            sanse.Add(new Kartica("Idite na START, podigite 200.", "novopolje", 0));
-            sanse.Add(new Kartica("Idite na Blok Ketović. Ako prođete START, naplatite 200.", "novopolje", 11));
-            sanse.Add(new Kartica("Idite na Bulevar kraljice Mione.", "novopolje", 39));
-            sanse.Add(new Kartica("Otputujte do Glavne stanice 110. Ako prođete START, naplatite 200.", "novopolje", 5));
-            sanse.Add(new Kartica("Vratite se tri polja unazad.", "pomeri", -3));
-            sanse.Add(new Kartica("Kazna za brzu vožnju: platite 15.", "kazna", -15));
-            sanse.Add(new Kartica("Izabrani ste za predsednika odbora. Platite svakom igraču 50.", "platisvima", 50));
-            sanse.Add(new Kartica("Opravke na imovini. 25 po kući, 100 po hotelu.", "popravke", 25));//mnozice se  sa 4, jer ne mogu da prosledim oba
-            sanse.Add(new Kartica("Idite u zatvor. Ne prolazite kroz START, ne podizite 200.", "zatvor", 10));
-            sanse.Add(new Kartica("Banka vam isplaćuje 50.", "novac", 50));
-            sanse.Add(new Kartica("Dospeva vaš građevinski zajam. Naplatite 150.", "novac", 150));
-            sanse.Add(new Kartica("Izlaz iz zatvora besplatno. Karta se čuva dok vam ne zatreba.", "freeizzatvora", 0));
+            sanse.Add(new Kartica("Idi do najbližeg polja vodovod ili struja. Ako ga niko ne poseduje, možete da ga kupite od banke. Ako ga je neko vec kupio, baci kockice i plati vlasniku 10 puta veci iznos od rezultata koji ste dobili.", "najblizakomunalija", 0));
+            sanse.Add(new Kartica("Idi do najbliže zeleznicke stanice. Ako je niko ne poseduje, možes da je kupis od banke. Ako je neko poseduje, plati vlasniku dvostruku vrednost iznosa koji je naznacen.", "najblizastanica", 0));
+            sanse.Add(new Kartica("Idi do najbliže zeleznicke stanice. Ako je niko ne poseduje, možes da je kupis od banke. Ako je neko poseduje, plati vlasniku dvostruku vrednost iznosa koji je naznacen.", "najblizastanica", 0));
+            sanse.Add(new Kartica("Idi do polja Avenija cara Pavela. Ako predjes polje IDI, uzmi 200.", "novopolje", 24));
+            sanse.Add(new Kartica("Idi do polja IDI (Uzmi 200)", "novopolje", 0));
+            sanse.Add(new Kartica("Idi do polja Blok Ketović. Ako predjes polje IDI, uzmi 200.", "novopolje", 11));
+            sanse.Add(new Kartica("Nastavi napred do polja Bulevar kraljice Mione.", "novopolje", 39));
+            sanse.Add(new Kartica("Idi do polja Glavna stanica 110. Ako predjes polje IDI, uzmi 200.", "novopolje", 5));
+            sanse.Add(new Kartica("Idi tri polja unazad.", "pomeri", -3));
+            sanse.Add(new Kartica("Dobio si kaznu za prekoracenje brzine. Plati 15.", "kazna", -15));
+            sanse.Add(new Kartica("Izabran si za predsednika odbora. Plati svakom igraču 50.", "platisvima", 50));
+            sanse.Add(new Kartica("Treba da izvrsis popravke na svim svojim objektima: za svaku kucu plati 25, za svaki hotel plati 100.", "popravke", 25));//mnozice se  sa 4, jer ne mogu da prosledim oba
+            sanse.Add(new Kartica("IDI PRAVO U ZATVOR. Nemoj da prelazis polje IDI, nemoj da uzimas 200.", "zatvor", 10));
+            sanse.Add(new Kartica("Banka ti placa dividendu od 50.", "novac", 50));
+            sanse.Add(new Kartica("Vreme je da naplatis kiriju za svoju zgradu. Uzmi 150.", "novac", 150));
+            sanse.Add(new Kartica("IZADJI BESPLATNO IZ ZATVORA. Mozes da cuvas ovu karticu dok ti ne zatreba.", "freeizzatvora", 0));
             sansezaIgru = PomesajKarte(sanse);
         }
         void PrikaziStanjeIgraca()//msm da ovde nesto ne radi lepo kad se prikazuju imena
@@ -368,40 +368,34 @@ namespace LogIn
             if (kocka1 == kocka2)
             {
                 MessageBox.Show("Bacili ste dupli broj, izlazite iz zatvora!", "Zatvor");
-                igraci[naPotezu].UZatovru = false;
-                PomeriIgraca(kocka1 + kocka2);
+                IzadjiIzZatvora(igrac);
                 return;
             }
-            igraci[naPotezu].kruguZatovru++;
-            if (igraci[naPotezu].kruguZatovru == 3)
+            igraci[naPotezu].KrugUZatvoru++;
+            if (igraci[naPotezu].KrugUZatvoru == 3)
             {
-                igraci[naPotezu].UZatovru = false;
-                PomeriIgraca(kocka1 + kocka2);
+                MessageBox.Show("Treći put bez duplog broja. Plaćate 50 i izlazite.", "Zatvor");
+                igrac.Novac -= 50;
+                IzadjiIzZatvora(igrac);
                 return;
             }
-            MessageBox.Show("Treći put bez duplog broja. Plaćate 50 i izlazite.", "Zatvor");
-            igrac.Novac -= 50;
-            IzadjiIzZatvora(igrac);
-            PomeriIgraca(kocka1 + kocka2);
-             else
-            {
-                MessageBox.Show("Niste bacili dupli broj, ostajete u zatvoru.", "Zatvor");
-                KrajPoteza();
-            }
+            MessageBox.Show("Niste bacili dupli broj, ostajete u zatvoru.", "Zatvor");
+            KrajPoteza();
         }
         void PosaljiUZatvor(Igrac igrac)
         {
             igrac.Pozicija = 10;
             igrac.TrenutnoPolje = poljaTable[10];
             igrac.UZatvoru = true;
-            igrac.kruguZatovru = 0;
+            igrac.KrugUZatvoru = 0;
             PostaviFiguricu(igrac);
          
         }
         void IzadjiIzZatvora(Igrac igrac)
         {
             igrac.UZatvoru = false;
-            igrac.TuroviUZatvoru = 0;
+            igrac.KrugUZatvoru = 0;
+            PomeriIgraca(kocka1 + kocka2);
         }
         void IzvuciKarticu(Igrac igrac, Queue<Kartica> x, string naslov) {
             Kartica karta = x.Dequeue();
@@ -411,9 +405,12 @@ namespace LogIn
                 return;
             }
             PrimeniKartu(karta, igrac);
+            x.Enqueue(karta); //vracaju se u krug kartice
         }
         void PrimeniKartu(Kartica karta, Igrac igrac)
         {
+            switch (karta.Tip) 
+            { 
             case "novac":
                 igrac.Novac += karta.Vrednost;
                 break;
@@ -433,10 +430,10 @@ namespace LogIn
                 PosaljiUZatvor(igrac);
                 break;
             case "najblizastanica":
-                NovoPolje(igrac, NajbliziNapred(igrac.Pozicija, "stanica");
+                NovoPolje(igrac, NajbliziNapred(igrac.Pozicija, "stanica"));
                 break;
             case "najblizakomunalija":
-                NovoPolje(igrac, NajbliziNapred(igrac.Pozicija, "komunalija");
+                NovoPolje(igrac, NajbliziNapred(igrac.Pozicija, "komunalija"));
                 break;
             case "platisvima":
                 foreach (Igrac drugi in igraci)

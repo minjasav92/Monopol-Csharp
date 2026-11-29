@@ -8,8 +8,6 @@ namespace LogIn
     public class Igrac
     {
         string ime;
-        bool uZtvoru;
-        int kruguZatovru;
         string figurica;
         Image slikaFigurice;
         int indexIgraca;
@@ -17,17 +15,18 @@ namespace LogIn
         static int brojIgraca = 0;
         int novac;
         List<Polje> nekretnine;
-        List<Kartica> Kartice;
+        List<Kartica> kartice;
     
-        public Igrac(string ime, string figurica, Image slikaFigurice, bool uZtvoru)
+        public Igrac(string ime, string figurica, Image slikaFigurice)
         {
             this.ime = ime;
             this.figurica = figurica;
             this.slikaFigurice = slikaFigurice;
             indexIgraca = ++brojIgraca;
             novac = 1500;
-            this.uZtvoru = false;
-            this.kruguZatovru= 0;
+            UZatvoru = false;
+            KrugUZatvoru= 0;
+            kartice = new List<Kartica>();
         }
      
         public string Figurica
@@ -58,7 +57,11 @@ namespace LogIn
         public Polje TrenutnoPolje { get { return trenutnoPolje; } set { trenutnoPolje = value; } }
         public int Novac { get { return novac; } set { novac = value; } }
         public bool UZatvoru { get; set; }
-        public int TuroviUZatvoru { get; set; }
+        public int KrugUZatvoru { get; set; }
+        public List<Kartica> Kartice
+        {
+            get { return kartice; }//moze bez set-a jer vraca referencu na listu i onda moze da se dodaju elementi i sa get
+        }
         public bool KupiPolje(Polje polje)
         {
             if (novac < polje.Cena)
