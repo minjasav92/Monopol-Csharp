@@ -80,6 +80,7 @@
             pbxKocka1.Size = new Size(88, 75);
             pbxKocka1.TabIndex = 2;
             pbxKocka1.TabStop = false;
+            pbxKocka1.Paint += pbxKocka1_Paint;
             // 
             // pbxKocka2
             // 
@@ -90,6 +91,7 @@
             pbxKocka2.Size = new Size(88, 75);
             pbxKocka2.TabIndex = 3;
             pbxKocka2.TabStop = false;
+            pbxKocka2.Paint += pbxKocka2_Paint;
             // 
             // tmrKretanje
             // 
