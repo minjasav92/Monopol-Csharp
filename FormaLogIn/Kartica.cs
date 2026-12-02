@@ -2,9 +2,9 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace LogIn
+namespace Monopol
 {
-    public class Kartica
+    class Kartica
     {
        
          public string Tekst { get; set; }

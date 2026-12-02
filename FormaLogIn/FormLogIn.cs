@@ -1,8 +1,6 @@
-using LogIn;
-
-namespace FormaLogIn
+namespace Monopol
 {
-    public partial class frmLogIn : Form
+    partial class frmLogIn : Form
     {
         public frmLogIn()
         {

@@ -1,4 +1,4 @@
-﻿namespace FormaLogIn
+﻿namespace Monopol
 {
     partial class frmLogIn
     {
@@ -126,7 +126,7 @@
             // pbxAutic
             // 
             pbxAutic.AccessibleName = "Autic";
-            pbxAutic.Image = LogIn.Properties.Resources.autic;
+            pbxAutic.Image = Monopol.Properties.Resources.autic;
             pbxAutic.Location = new Point(54, 232);
             pbxAutic.Margin = new Padding(3, 4, 3, 4);
             pbxAutic.Name = "pbxAutic";
@@ -139,7 +139,7 @@
             // pbxBrodic
             // 
             pbxBrodic.AccessibleName = "Brodic";
-            pbxBrodic.Image = LogIn.Properties.Resources.brodic;
+            pbxBrodic.Image = Monopol.Properties.Resources.brodic;
             pbxBrodic.Location = new Point(151, 232);
             pbxBrodic.Margin = new Padding(3, 4, 3, 4);
             pbxBrodic.Name = "pbxBrodic";
@@ -152,7 +152,7 @@
             // pbxDino
             // 
             pbxDino.AccessibleName = "Dino";
-            pbxDino.Image = LogIn.Properties.Resources.dino;
+            pbxDino.Image = Monopol.Properties.Resources.dino;
             pbxDino.Location = new Point(346, 232);
             pbxDino.Margin = new Padding(3, 4, 3, 4);
             pbxDino.Name = "pbxDino";
@@ -165,7 +165,7 @@
             // pbxKuca
             // 
             pbxKuca.AccessibleName = "Kuca";
-            pbxKuca.Image = LogIn.Properties.Resources.kuca;
+            pbxKuca.Image = Monopol.Properties.Resources.kuca;
             pbxKuca.Location = new Point(248, 232);
             pbxKuca.Margin = new Padding(3, 4, 3, 4);
             pbxKuca.Name = "pbxKuca";
@@ -178,7 +178,7 @@
             // pbxMaca
             // 
             pbxMaca.AccessibleName = "Maca";
-            pbxMaca.Image = LogIn.Properties.Resources.maca;
+            pbxMaca.Image = Monopol.Properties.Resources.maca;
             pbxMaca.Location = new Point(346, 349);
             pbxMaca.Margin = new Padding(3, 4, 3, 4);
             pbxMaca.Name = "pbxMaca";
@@ -191,7 +191,7 @@
             // pbxPatka
             // 
             pbxPatka.AccessibleName = "Patkica";
-            pbxPatka.Image = LogIn.Properties.Resources.patkica;
+            pbxPatka.Image = Monopol.Properties.Resources.patkica;
             pbxPatka.Location = new Point(248, 349);
             pbxPatka.Margin = new Padding(3, 4, 3, 4);
             pbxPatka.Name = "pbxPatka";
@@ -204,7 +204,7 @@
             // pbxPingvin
             // 
             pbxPingvin.AccessibleName = "Pingvin";
-            pbxPingvin.Image = LogIn.Properties.Resources.pingvin;
+            pbxPingvin.Image = Monopol.Properties.Resources.pingvin;
             pbxPingvin.Location = new Point(151, 349);
             pbxPingvin.Margin = new Padding(3, 4, 3, 4);
             pbxPingvin.Name = "pbxPingvin";
@@ -217,7 +217,7 @@
             // pbxSesir
             // 
             pbxSesir.AccessibleName = "Sesir";
-            pbxSesir.Image = LogIn.Properties.Resources.sesir;
+            pbxSesir.Image = Monopol.Properties.Resources.sesir;
             pbxSesir.Location = new Point(54, 349);
             pbxSesir.Margin = new Padding(3, 4, 3, 4);
             pbxSesir.Name = "pbxSesir";
@@ -229,7 +229,7 @@
             // 
             // pbxLogo
             // 
-            pbxLogo.Image = LogIn.Properties.Resources.monopol_logo;
+            pbxLogo.Image = Monopol.Properties.Resources.monopol_logo;
             pbxLogo.Location = new Point(201, -4);
             pbxLogo.Margin = new Padding(3, 4, 3, 4);
             pbxLogo.Name = "pbxLogo";

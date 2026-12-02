@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Text;
 
-namespace LogIn
+namespace Monopol
 {
-    public class Polje
+    class Polje
     {
         int indeks;
         string vrsta;

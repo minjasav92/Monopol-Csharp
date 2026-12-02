@@ -1,4 +1,4 @@
-﻿namespace LogIn
+﻿namespace Monopol
 {
     partial class frmIgra
     {
@@ -47,10 +47,10 @@
             // pbxTabla
             // 
             pbxTabla.Image = Properties.Resources.tabla;
-            pbxTabla.Location = new Point(226, 11);
+            pbxTabla.Location = new Point(222, 2);
             pbxTabla.Margin = new Padding(3, 2, 3, 2);
             pbxTabla.Name = "pbxTabla";
-            pbxTabla.Size = new Size(500, 503);
+            pbxTabla.Size = new Size(700, 700);
             pbxTabla.SizeMode = PictureBoxSizeMode.StretchImage;
             pbxTabla.TabIndex = 0;
             pbxTabla.TabStop = false;
@@ -62,7 +62,7 @@
             // 
             // btnKocke
             // 
-            btnKocke.Location = new Point(880, 414);
+            btnKocke.Location = new Point(1044, 397);
             btnKocke.Margin = new Padding(3, 2, 3, 2);
             btnKocke.Name = "btnKocke";
             btnKocke.Size = new Size(82, 22);
@@ -74,7 +74,7 @@
             // pbxKocka1
             // 
             pbxKocka1.BackColor = Color.White;
-            pbxKocka1.Location = new Point(819, 314);
+            pbxKocka1.Location = new Point(998, 305);
             pbxKocka1.Margin = new Padding(3, 2, 3, 2);
             pbxKocka1.Name = "pbxKocka1";
             pbxKocka1.Size = new Size(88, 75);
@@ -85,7 +85,7 @@
             // pbxKocka2
             // 
             pbxKocka2.BackColor = Color.White;
-            pbxKocka2.Location = new Point(915, 314);
+            pbxKocka2.Location = new Point(1092, 305);
             pbxKocka2.Margin = new Padding(3, 2, 3, 2);
             pbxKocka2.Name = "pbxKocka2";
             pbxKocka2.Size = new Size(88, 75);
@@ -126,7 +126,7 @@
             // lblSledeciIgrac
             // 
             lblSledeciIgrac.AutoSize = true;
-            lblSledeciIgrac.Location = new Point(882, 438);
+            lblSledeciIgrac.Location = new Point(1044, 421);
             lblSledeciIgrac.MinimumSize = new Size(80, 30);
             lblSledeciIgrac.Name = "lblSledeciIgrac";
             lblSledeciIgrac.Size = new Size(80, 30);
@@ -137,7 +137,7 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(255, 192, 192);
-            ClientSize = new Size(1013, 525);
+            ClientSize = new Size(1192, 525);
             Controls.Add(lblSledeciIgrac);
             Controls.Add(lblIspisNovca);
             Controls.Add(lblIspisPoteza);
@@ -149,6 +149,7 @@
             Margin = new Padding(3, 2, 3, 2);
             Name = "frmIgra";
             Text = "frmIgra";
+            WindowState = FormWindowState.Maximized;
             Load += frmIgra_Load;
             ((System.ComponentModel.ISupportInitialize)pbxTabla).EndInit();
             ((System.ComponentModel.ISupportInitialize)pbxKocka1).EndInit();

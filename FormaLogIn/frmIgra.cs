@@ -6,10 +6,10 @@ using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
 
-namespace LogIn
+namespace Monopol
 {
 
-    public partial class frmIgra : Form
+    partial class frmIgra : Form
     {
 
         List<Igrac> igraci = new List<Igrac>();
@@ -26,7 +26,8 @@ namespace LogIn
         List<Kartica> drzavnablg = new List<Kartica>();
         Queue<Kartica> sanseZaIgru = new Queue<Kartica>();
         Queue<Kartica> drzavnaZaIgru = new Queue<Kartica>();
-
+        bool presaoIDI = false;
+        bool dodatnoBacanje = false;
 
         public frmIgra(List<Igrac> igraci)
         {
@@ -47,32 +48,32 @@ namespace LogIn
             int x = 1;
             for (int i = 0; i < 10; i++)
             {
-                polja[i].X = pbxTabla.Width - 42 * x;
-                polja[i].Y = pbxTabla.Height - 30;
+                polja[i].X = pbxTabla.Width - 59 * x;     //umesto 42 je 59 jer sam povecala tablu, bice i na svim ostalim mestima
+                polja[i].Y = pbxTabla.Height - 42;        // umesto 30 je 42
                 x++;
             }
             //polja na levoj strani, odozdo na gore
             x = 1;
             for (int i = 10; i < 20; i++)
             {
-                polja[i].X = 30;
-                polja[i].Y = pbxTabla.Height - 42 * x;
+                polja[i].X = 42;
+                polja[i].Y = pbxTabla.Height - 59 * x;
                 x++;
             }
             //polja na gornjoj strani, s leva na desno
             x = 1;
             for (int i = 20; i < 30; i++)
             {
-                polja[i].X = 42 * x;
-                polja[i].Y = 30;
+                polja[i].X = 59 * x;
+                polja[i].Y = 42;
                 x++;
             }
             //polja na desnoj strani, odozgo na dole
             x = 1;
             for (int i = 30; i < 40; i++)
             {
-                polja[i].X = pbxTabla.Width - 30;
-                polja[i].Y = 42 * x;
+                polja[i].X = pbxTabla.Width - 42;
+                polja[i].Y = 59 * x;
                 x++;
             }
             foreach (Igrac i in igraci)
@@ -82,7 +83,7 @@ namespace LogIn
                 PictureBox pbx = new PictureBox();
                 pbx.Image = i.SlikaFigurice;
                 pbx.SizeMode = PictureBoxSizeMode.Zoom;
-                pbx.Size = new Size(30, 30);
+                pbx.Size = new Size(40, 40);            //posto je povecana tabla povecane su i figurice
                 pbx.BackColor = Color.Transparent;
                 pbxTabla.Controls.Add(pbx);     // dete table => providnost radi preko slike
                 i.Pbx = pbx;
@@ -251,7 +252,7 @@ namespace LogIn
             btnKocke.Enabled = false;
             brojPromena = 0;
             tmrKocka.Start();
-            KrajPoteza();//da ne bi nestalo odmah, a menjace se igrac tek kad baci kockicu(pise ko baca kockicu)
+            //KrajPoteza();da ne bi nestalo odmah, a menjace se igrac tek kad baci kockicu(pise ko baca kockicu)
         }
         private void tmrKocka_Tick(object sender, EventArgs e)
         {
@@ -263,16 +264,34 @@ namespace LogIn
             if (brojPromena >= 15)
             {
                 tmrKocka.Stop();
-                btnKocke.Enabled = true;
+                //btnKocke.Enabled = true;
                 ProveriBacanje();
             }
         }
         void ProveriBacanje()
         {
             Igrac igrac = igraci[naPotezu];
-
             if (!igrac.UZatvoru)
             {
+                if (kocka1 == kocka2)
+                {
+                    kolikoDuplih++;
+                    if (kolikoDuplih == 3)
+                    {
+                        MessageBox.Show("Tri puta ste bacili duple! Idete u zatvor.", "Zatvor");
+                        PosaljiUZatvor(igrac);
+                        kolikoDuplih = 0;
+                        dodatnoBacanje = false;
+                        KrajPoteza();
+                        return;
+                    }
+                    dodatnoBacanje = true;
+                }
+                else
+                {
+                    kolikoDuplih = 0;
+                    dodatnoBacanje = false;
+                }
                 PomeriIgraca(kocka1 + kocka2);
                 return;
             }
@@ -304,32 +323,46 @@ namespace LogIn
             Igrac igrac = igraci[naPotezu];
             igrac.Pozicija = (igrac.Pozicija + 1) % 40;
             igraci[naPotezu].TrenutnoPolje = poljaTable[igrac.Pozicija];
-            //if (igrac.Pozicija == 0) igrac.Novac += 200; mozda bolje ovo na kraju poteza + treba nam poruka kad dobijes 200
+            if (igrac.Pozicija == 0) presaoIDI = true;
             PostaviFiguricu(igrac);
             preostaliKoraci--;
 
             if (preostaliKoraci == 0) //mozda ovde ona provera bacanja? nz stv sta se desava gde
             {
-                if (igraci[naPotezu].TrenutnoPolje.Naziv == "IDI U ZATVOR")
-                {
-                    igraci[naPotezu].TrenutnoPolje = poljaTable[10];//zatvor
-                    igraci[naPotezu].Pozicija = 10;
-                    PostaviFiguricu(igraci[naPotezu]);
-                    igraci[naPotezu].UZatvoru = true;
-                    kocka1 = kocka1 + kocka2;//da ne bi bile iste da bi presao na sledeceg igraca
-                }
+                /* if (igraci[naPotezu].TrenutnoPolje.Naziv == "IDI U ZATVOR")
+                 {
+                     igraci[naPotezu].TrenutnoPolje = poljaTable[10];//zatvor
+                     igraci[naPotezu].Pozicija = 10;
+                     PostaviFiguricu(igraci[naPotezu]);
+                     igraci[naPotezu].UZatvoru = true;
+                     kocka1 = kocka1 + kocka2;//da ne bi bile iste da bi presao na sledeceg igraca
+                ili samo PosaljiUZatvor(igraci[naPotezu]);
+                } */
                 tmrKretanje.Stop();
                 ProveraPolja();//ovde je umesto krajPoteza() sada provera polja
+                if (igrac.UZatvoru)
+                {
+                    dodatnoBacanje = false;
+                    KrajPoteza();
+                }
+                else if (dodatnoBacanje)
+                {
+                    //kolikoDuplih++;
+                    btnKocke.Enabled = true;
+                    dodatnoBacanje = false;
+                }
+                else
+                {
+                    kolikoDuplih = 0;
+                    dodatnoBacanje = false;
+                    KrajPoteza();
+                }
                 PrikaziStanjeIgraca();
             }
         }
         void NovoPolje(Igrac igrac, int polje)
         {
-            if (polje < igrac.Pozicija && !igrac.UZatvoru)
-            {
-                igrac.Novac += 200;
-                MessageBox.Show("Presli ste polje IDI, dobijate 200 :)", "Dobili ste novac!");
-            }
+            if (polje < igrac.Pozicija && !igrac.UZatvoru) presaoIDI = true;
             igrac.Pozicija = polje;
             igrac.TrenutnoPolje = poljaTable[polje];
             PostaviFiguricu(igrac);
@@ -354,6 +387,12 @@ namespace LogIn
         {
             Igrac igrac = igraci[naPotezu];
             Polje polje = igrac.TrenutnoPolje;
+            if (presaoIDI)
+            {
+                igrac.Novac += 200;
+                MessageBox.Show("Presli ste polje IDI, dobijate 200 :)", "Dobili ste novac!");
+                presaoIDI = false;
+            }
             if (polje.Indeks == 30)            // IDI U ZATVOR
             {
                 PosaljiUZatvor(igrac);
@@ -374,7 +413,7 @@ namespace LogIn
                     }
                     else if (polje.Vlasnik != igrac)
                     {
-
+                        //DODATI RENTU!!!!!!!!!!!!!!!!!!!!!!!!!
                     }
                     break;
                 case "Kazna":
@@ -389,24 +428,13 @@ namespace LogIn
                     break;
             }
         }
-        void KrajPoteza()
+        void KrajPoteza() //na drugom mestu se sad proverava da li ima duple i koliko (dodatnoBacanje)
         {
-            if (kocka1 != kocka2)
-            {
-                naPotezu = (naPotezu + 1) % igraci.Count;
-                kolikoDuplih = 0;
-            }
-            else
-            {
-                kolikoDuplih++;
-                if (kolikoDuplih > 2)
-                {
-                    PosaljiUZatvor(igraci[naPotezu]);
-                    naPotezu = (naPotezu + 1) % igraci.Count;
-                }
-            }
+            naPotezu = (naPotezu + 1) % igraci.Count;
+            kolikoDuplih = 0;
             btnKocke.Enabled = true;
-            //PrikaziStanjeIgraca();
+            dodatnoBacanje = false;
+            PrikaziStanjeIgraca();
         }
         
         #endregion
@@ -415,16 +443,14 @@ namespace LogIn
         void PosaljiUZatvor(Igrac igrac)
         {
             MessageBox.Show("U zatvoru ste :(", "Zatvor");
-            igrac.Pozicija = 10;
-            igrac.TrenutnoPolje = poljaTable[10];
             igrac.UZatvoru = true;
-            igrac.KrugUZatvoru = 0;
-            PostaviFiguricu(igrac);
+            NovoPolje(igrac, 10);
         }
         void IzadjiIzZatvora(Igrac igrac)
         {
             igrac.UZatvoru = false;
             igrac.KrugUZatvoru = 0;
+            dodatnoBacanje = false;
             PomeriIgraca(kocka1 + kocka2);
         }
         #endregion
@@ -453,7 +479,7 @@ namespace LogIn
             case "novopolje":
                 NovoPolje(igrac, karta.Vrednost);
                 break;
-            case "pomeri":
+            case "pomeri": //ne koristi se novo polje da ne bi reklo da si presao IDI kad je indeks prvog polja veci od drugog
                 igrac.Pozicija = (igrac.Pozicija + karta.Vrednost + 40) % 40;
                 igrac.TrenutnoPolje = poljaTable[igrac.Pozicija];
                 PostaviFiguricu(igrac);

@@ -1,4 +1,4 @@
-namespace FormaLogIn
+namespace Monopol
 {
     internal static class Program
     {

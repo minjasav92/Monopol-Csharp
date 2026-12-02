@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Text;
 using System.Drawing;
 using System.Windows.Forms;
-namespace LogIn
+namespace Monopol
 {
-    public class Igrac
+    class Igrac
     {
         string ime;
         string figurica;
