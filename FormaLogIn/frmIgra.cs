@@ -5,6 +5,7 @@ using System.Data;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
+using System.Linq;
 
 namespace Monopol
 {
@@ -28,6 +29,7 @@ namespace Monopol
         Queue<Kartica> drzavnaZaIgru = new Queue<Kartica>();
         bool presaoIDI = false;
         bool dodatnoBacanje = false;
+        Dictionary<Color, List<Polje>> poljaPoBojama=new Dictionary<Color, List<Polje>>();
 
         public frmIgra(List<Igrac> igraci)
         {
@@ -94,46 +96,54 @@ namespace Monopol
         void NapraviPolja() //sta da radim sa vodovom i tim glupostima
         {
             poljaTable.Add(new Polje(0, "IDI", "Start", 200));
-            poljaTable.Add(new Polje(1, "AVENIJA POPA JOCE", "Nekretnina", 60));
+            poljaTable.Add(new Polje(1, "AVENIJA POPA JOCE", "Nekretnina", 60, Color.Brown));
             poljaTable.Add(new Polje(2, "DRŽAVNA BLAGAJNA", "Državna Blagajna", 0));
-            poljaTable.Add(new Polje(3, "AVENIJA POPA MIŠKA", "Nekretnina", 60));
+            poljaTable.Add(new Polje(3, "AVENIJA POPA MIŠKA", "Nekretnina", 60, Color.Brown));
             poljaTable.Add(new Polje(4, "POREZ NA PLATU", "Kazna", -150));
-            poljaTable.Add(new Polje(5, "GLAVNA STANICA 110", "Stanica", 200));
-            poljaTable.Add(new Polje(6, "ULICA KNEZA MILOŠA", "Nekretnina", 100));
+            poljaTable.Add(new Polje(5, "GLAVNA STANICA 110", "Stanica", 200, Color.White));//stanice su bele
+            poljaTable.Add(new Polje(6, "ULICA KNEZA MILOŠA", "Nekretnina", 100, Color.LightBlue));
             poljaTable.Add(new Polje(7, "ŠANSA", "Šansa", 0));
-            poljaTable.Add(new Polje(8, "ŠIMANOVCI", "Nekretnina", 100));
-            poljaTable.Add(new Polje(9, "TRG ZVONKO BOGDANA", "Nekretnina", 120));
+            poljaTable.Add(new Polje(8, "ŠIMANOVCI", "Nekretnina", 100, Color.LightBlue));
+            poljaTable.Add(new Polje(9, "TRG ZVONKO BOGDANA", "Nekretnina", 120, Color.LightBlue));
             poljaTable.Add(new Polje(10, "POSETA ZATVORU/ZATVOR", "Zatvor", 0));
-            poljaTable.Add(new Polje(11, "BLOK KETOVIĆ", "Nekretnina", 140));
+            poljaTable.Add(new Polje(11, "BLOK KETOVIĆ", "Nekretnina", 140, Color.HotPink));
             poljaTable.Add(new Polje(12, "STRUJA", "Komunalija", 150));
-            poljaTable.Add(new Polje(13, "ANA ANŽUJSKA", "Nekretnina", 140));
-            poljaTable.Add(new Polje(14, "CARICE SOFIJE", "Nekretnina", 160));
-            poljaTable.Add(new Polje(15, "STANICA 207", "Stanica", 200));
-            poljaTable.Add(new Polje(16, "KRALJA PETRA PRVOG", "Nekretnina", 180));
+            poljaTable.Add(new Polje(13, "ANA ANŽUJSKA", "Nekretnina", 140, Color.HotPink));
+            poljaTable.Add(new Polje(14, "CARICE SOFIJE", "Nekretnina", 160, Color.HotPink));
+            poljaTable.Add(new Polje(15, "STANICA 207", "Stanica", 200, Color.White));
+            poljaTable.Add(new Polje(16, "KRALJA PETRA PRVOG", "Nekretnina", 180, Color.Orange));
             poljaTable.Add(new Polje(17, "DRŽAVNA BLAGAJNA", "Državna Blagajna", 0));
-            poljaTable.Add(new Polje(18, "CRKVA SVETOG LUKE", "Nekretnina", 180));
-            poljaTable.Add(new Polje(19, "BULEVAR MLADIĆA", "Nekretnina", 200));
+            poljaTable.Add(new Polje(18, "CRKVA SVETOG LUKE", "Nekretnina", 180, Color.Orange));
+            poljaTable.Add(new Polje(19, "BULEVAR MLADIĆA", "Nekretnina", 200, Color.Orange));
             poljaTable.Add(new Polje(20, "BESPLATAN PARKING", "Parking", 180));
-            poljaTable.Add(new Polje(21, "CRKVA SVETOG VASILIJA", "Nekretnina", 220));
+            poljaTable.Add(new Polje(21, "CRKVA SVETOG VASILIJA", "Nekretnina", 220, Color.Red));
             poljaTable.Add(new Polje(22, "ŠANSA", "Šansa", 0));
-            poljaTable.Add(new Polje(23, "TRG ANDREJA VELIKOG", "Nekretnina", 220));
-            poljaTable.Add(new Polje(24, "AVENIJA CARA PAVELA", "Nekretnina", 240));
-            poljaTable.Add(new Polje(25, "STANICA 109", "Stanica", 200));
-            poljaTable.Add(new Polje(26, "ULICA DJORDJA VUKLJE", "Nekretnina", 260));
-            poljaTable.Add(new Polje(27, "MOST JOVANA ANTOVIĆA", "Nekretnina", 260));
+            poljaTable.Add(new Polje(23, "TRG ANDREJA VELIKOG", "Nekretnina", 220, Color.Red));
+            poljaTable.Add(new Polje(24, "AVENIJA CARA PAVELA", "Nekretnina", 240, Color.Red));
+            poljaTable.Add(new Polje(25, "STANICA 109", "Stanica", 200, Color.White));
+            poljaTable.Add(new Polje(26, "ULICA DJORDJA VUKLJE", "Nekretnina", 260, Color.Yellow));
+            poljaTable.Add(new Polje(27, "MOST JOVANA ANTOVIĆA", "Nekretnina", 260, Color.Yellow));
             poljaTable.Add(new Polje(28, "GRADSKI VODOVOD", "Komunalija", 150));//
-            poljaTable.Add(new Polje(29, "BLOK IVANA", "Nekretnina", 280));
+            poljaTable.Add(new Polje(29, "BLOK IVANA", "Nekretnina", 280, Color.Yellow));
             poljaTable.Add(new Polje(30, "IDI U ZATVOR", "Zatvor", 0));
-            poljaTable.Add(new Polje(31, "TOPOVI PUKOVNIKA MIHAJLA", "Nekretnina", 300));
-            poljaTable.Add(new Polje(32, "TERENI SRETENA PETROVIĆA", "Nekretnina", 300));
+            poljaTable.Add(new Polje(31, "TOPOVI PUKOVNIKA MIHAJLA", "Nekretnina", 300, Color.Green));
+            poljaTable.Add(new Polje(32, "TERENI SRETENA PETROVIĆA", "Nekretnina", 300, Color.Green));
             poljaTable.Add(new Polje(33, "DRŽAVNA BLAGAJNA", "Državna Blagajna", 0));
-            poljaTable.Add(new Polje(34, "STADION LAZAR MAKSIMOVIĆA", "Nekretnina", 320));
-            poljaTable.Add(new Polje(35, "STANICA 206", "Stanica", 200));
+            poljaTable.Add(new Polje(34, "STADION LAZAR MAKSIMOVIĆA", "Nekretnina", 320, Color.Green));
+            poljaTable.Add(new Polje(35, "STANICA 206", "Stanica", 200, Color.White));
             poljaTable.Add(new Polje(36, "ŠANSA", "Šansa", 0));
-            poljaTable.Add(new Polje(37, "GALERIJA SAVIĆA", "Nekretnina", 350));
+            poljaTable.Add(new Polje(37, "GALERIJA SAVIĆA", "Nekretnina", 350, Color.RoyalBlue));
             poljaTable.Add(new Polje(38, "DODATNI POREZ", "Kazna", -150));
-            poljaTable.Add(new Polje(39, "BULEVAR KRALJICE MIONE", "Nekretnina", 400));
+            poljaTable.Add(new Polje(39, "BULEVAR KRALJICE MIONE", "Nekretnina", 400, Color.RoyalBlue));
 
+            //stavljamo sve nekretnine u dictionary da posle mozemo da proverimo jel neko ima set polja
+            foreach (Polje p in poljaTable)
+            {
+                if (p.Boja.IsEmpty) continue;
+
+                if (!poljaPoBojama.ContainsKey(p.Boja)) poljaPoBojama[p.Boja] = new List<Polje>();
+                poljaPoBojama[p.Boja].Add(p);
+            }
         }
         Queue<Kartica> PomesajKarte(List<Kartica> x)
         {
@@ -408,12 +418,12 @@ namespace Monopol
                             $"Želite li da kupite {polje.Naziv} za {polje.Cena}?",
                             "KUPOVINA",
                             MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-                        if (r == DialogResult.Yes && !igrac.KupiPolje(polje))
+                        if (r == DialogResult.Yes && !igrac.KupiPolje(polje, poljaPoBojama[polje.Boja]))
                             MessageBox.Show("Nemate dovoljno novca!");
                     }
                     else if (polje.Vlasnik != igrac)
                     {
-                        //DODATI RENTU!!!!!!!!!!!!!!!!!!!!!!!!!
+                        polje.Naplati(igrac);
                     }
                     break;
                 case "Kazna":
@@ -459,7 +469,7 @@ namespace Monopol
         void IzvuciKarticu(Igrac igrac, Queue<Kartica> x, string naslov) {
             Kartica karta = x.Dequeue();
             MessageBox.Show(karta.Tekst, naslov);
-            if (karta.Tip == "freeizzatovra") {
+            if (karta.Tip == "freeizzatvora") {
                 igrac.Kartice.Add(karta);
                 return;
             }
@@ -470,50 +480,62 @@ namespace Monopol
         {
             switch (karta.Tip) 
             { 
-            case "novac":
-                igrac.Novac += karta.Vrednost;
-                break;
-            case "kazna":
-                igrac.Novac += karta.Vrednost;
-                break;
-            case "novopolje":
-                NovoPolje(igrac, karta.Vrednost);
-                break;
-            case "pomeri": //ne koristi se novo polje da ne bi reklo da si presao IDI kad je indeks prvog polja veci od drugog
-                igrac.Pozicija = (igrac.Pozicija + karta.Vrednost + 40) % 40;
-                igrac.TrenutnoPolje = poljaTable[igrac.Pozicija];
-                PostaviFiguricu(igrac);
-                ProveraPolja();
-                break;
-            case "zatvor":
-                PosaljiUZatvor(igrac);
-                break;
-            case "najblizastanica":
-                NovoPolje(igrac, NajbliziNapred(igrac.Pozicija, "stanica"));
-                break;
-            case "najblizakomunalija":
-                NovoPolje(igrac, NajbliziNapred(igrac.Pozicija, "komunalija"));
-                break;
-            case "platisvima":
-                foreach (Igrac drugi in igraci)
-                    if (drugi != igrac)
+                case "novac":
+                    igrac.Novac += karta.Vrednost;
+                    break;
+                case "kazna":
+                    igrac.Novac += karta.Vrednost;
+                    break;
+                case "novopolje":
+                    NovoPolje(igrac, karta.Vrednost);
+                    break;
+                case "pomeri": //ne koristi se novo polje da ne bi reklo da si presao IDI kad je indeks prvog polja veci od drugog
+                   igrac.Pozicija = (igrac.Pozicija + karta.Vrednost + 40) % 40;
+                    igrac.TrenutnoPolje = poljaTable[igrac.Pozicija];
+                    PostaviFiguricu(igrac);
+                    ProveraPolja();
+                    break;
+                case "zatvor":
+                    PosaljiUZatvor(igrac);
+                    break;
+                case "najblizastanica":
+                    NovoPolje(igrac, NajbliziNapred(igrac.Pozicija, "stanica"));
+                    break;
+                case "najblizakomunalija":
+                   NovoPolje(igrac, NajbliziNapred(igrac.Pozicija, "komunalija"));
+                    break;
+                case "platisvima":
+                    foreach (Igrac drugi in igraci)
                     {
-                        drugi.Novac += karta.Vrednost;
-                        igrac.Novac -= karta.Vrednost;
+                        if (drugi != igrac)
+                        {
+                            drugi.Novac += karta.Vrednost;
+                            igrac.Novac -= karta.Vrednost;
+                        }
                     }
-                break;
-            case "uzmiteodsvih":
-                foreach (Igrac drugi in igraci)
-                    if (drugi != igrac)
+                    break;
+                case "uzmiteodsvih":
+                    foreach (Igrac drugi in igraci)
+                    {   
+                        if (drugi != igrac)
+                        {
+                            drugi.Novac -= karta.Vrednost;
+                            igrac.Novac += karta.Vrednost;
+                        }
+                    }
+                    break;
+                case "popravke":
+                    if(igrac.Pozicija==2 || igrac.Pozicija==17 || igrac.Pozicija == 33) //drzavna blagajna
                     {
-                        drugi.Novac -= karta.Vrednost;
-                        igrac.Novac += karta.Vrednost;
+                        igrac.Novac -= igrac.UkupanBrojKuca * 40;
+                        igrac.Novac -= igrac.UkupanBrojHotela * 115;
                     }
-                break;
-            case "popravke":
-                ///kasnije
-                ///
-                break;
+                    else //sansa
+                    {
+                        igrac.Novac -= igrac.UkupanBrojKuca * 25;
+                        igrac.Novac -= igrac.UkupanBrojHotela * 100;
+                    }
+                    break;
             }
         }
         int NajbliziNapred(int pozicija, string tip)
@@ -562,5 +584,4 @@ namespace Monopol
             else lblSledeciIgrac.Text = $"Kockicu baca {igraci[(naPotezu + 1) % igraci.Count].Ime}";
         }
     }
-
 }

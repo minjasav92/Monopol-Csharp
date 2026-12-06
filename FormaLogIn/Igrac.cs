@@ -54,6 +54,8 @@ namespace Monopol
                 return info;
             }
         }
+        public bool[] SetoviPolja { get; set; }
+
         public Polje TrenutnoPolje { get { return trenutnoPolje; } set { trenutnoPolje = value; } }
         public int Novac { get { return novac; } set { novac = value; } }
         public bool UZatvoru { get; set; }
@@ -62,11 +64,34 @@ namespace Monopol
         {
             get { return kartice; }//moze bez set-a jer vraca referencu na listu i onda moze da se dodaju elementi i sa get
         }
-        public bool KupiPolje(Polje polje)
+        public int UkupanBrojKuca
+        {
+            get 
+            {
+                int brKuca = 0;
+                foreach(Polje p in nekretnine)
+                {
+                    brKuca += p.BrojKuca;
+                }
+                return brKuca;
+            }
+        }
+        public int UkupanBrojHotela
+        {
+            get
+            {
+                int brHotela = 0;
+                foreach (Polje p in nekretnine)
+                {
+                    brHotela += p.BrojHotela;
+                }
+                return brHotela;
+            }
+        }
+        public bool KupiPolje(Polje polje, List<Polje> poljaIsteBoje)
         {
             if (novac < polje.Cena)
             {
-                
                 return false;
             }
             novac -= polje.Cena;
@@ -76,6 +101,18 @@ namespace Monopol
             }
             nekretnine.Add(polje);
             polje.Vlasnik = this;
+
+            //provera da li sada igrac ima ceo set polja
+            bool proslaPetlja = true;
+            foreach (Polje p in poljaIsteBoje)
+            {
+                if (p.Vlasnik != polje.Vlasnik) proslaPetlja = false; break;
+            }
+            if (proslaPetlja)
+            {
+                foreach (Polje p in poljaIsteBoje) p.CenaRente *= 2;//duplo veca kad ima set polja
+            }
+
             return true;
         }
 
