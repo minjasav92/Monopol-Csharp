@@ -93,10 +93,12 @@ namespace Monopol
                 return brHotela;
             }
         }
+        public bool NemaPara { get; set; }
         public bool KupiPolje(Polje polje, List<Polje> poljaIsteBoje)
         {
             if (novac < polje.Cena)
             {
+                novac -= polje.Cena;
                 return false;
             }
             novac -= polje.Cena;

@@ -13,27 +13,35 @@ namespace Monopol
         public string Naziv {  get; set; }
         public Igrac Vlasnik { get; set; }
         public int CenaKucaIHotela { get; set; }
+        public int[] SveCeneRente { get; set; }
         public int CenaRente { get; set; }
+        public int PrvaCenaRente { get; set; }
         public int BrojKuca { get; set; } = 0;
         public int BrojHotela { get; set; } = 0;
         public Color Boja { get; set; }
 
-        public Polje (int indeks, string naziv, string vrsta, int cena)
+        public Polje (int indeks, string naziv, string vrsta, int cena, int[] sveCeneRente)
         {
             Indeks = indeks;
             Naziv = naziv;
             Vrsta = vrsta;
-            Cena = cena;//dodace se i vlasnik kasnije
-            if(naziv == "Nekretnina") CenaKucaIHotela = (indeks / 10 + 1) * 50;//za prvih deset je 50, 10-20 je 100 itd.
+            Cena = cena;
+            SveCeneRente = sveCeneRente;
+            CenaRente = sveCeneRente[0];
+            PrvaCenaRente = sveCeneRente[0];
+            if (vrsta == "Nekretnina") CenaKucaIHotela = (indeks / 10 + 1) * 50;//za prvih deset je 50, 10-20 je 100 itd.
             
         }
-        public Polje(int indeks, string naziv, string vrsta, int cena, Color boja)
+        public Polje(int indeks, string naziv, string vrsta, int cena, int[] sveCeneRente, Color boja)
         {
             Indeks = indeks;
             Naziv = naziv;
             Vrsta = vrsta;
-            Cena = cena;//dodace se i vlasnik kasnije
-            if (naziv == "Nekretnina") CenaKucaIHotela = (indeks / 10 + 1) * 50;
+            Cena = cena;
+            SveCeneRente = sveCeneRente;
+            CenaRente = sveCeneRente[0];
+            PrvaCenaRente = sveCeneRente[0];
+            if (vrsta == "Nekretnina") CenaKucaIHotela = (indeks / 10 + 1) * 50;
             Boja = boja;
         }
    
