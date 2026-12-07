@@ -36,17 +36,7 @@ namespace Monopol
             if (naziv == "Nekretnina") CenaKucaIHotela = (indeks / 10 + 1) * 50;
             Boja = boja;
         }
-        void NacrtajKarticu(Graphics g, int x, int y)
-        {
-            Pen olovka = new Pen(Color.Black, 10);
-            Brush cetka = new SolidBrush(Color.White);
-            g.FillRectangle(cetka, x, y, 60, 100);
-            g.DrawRectangle(olovka, x, y, 60, 100);
-            cetka = new SolidBrush(Boja);
-            g.FillRectangle(cetka, x - 3, y / 4 - 3, 57, 97);
-            Font font = new Font("Agerian", 9);
-            g.DrawString(Naziv, font, new SolidBrush(Color.Black), 10 + x, y + 10);//dodati rente
-        }
+   
         public void Naplati(Igrac igrac)
         {
             igrac.Novac -= CenaRente;

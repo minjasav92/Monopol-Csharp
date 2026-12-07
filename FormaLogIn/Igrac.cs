@@ -27,6 +27,7 @@ namespace Monopol
             UZatvoru = false;
             KrugUZatvoru= 0;
             kartice = new List<Kartica>();
+            nekretnine = new List<Polje>();//dodala sam zbog crtanja kartica jer nece zbog nulla
         }
      
         public string Figurica
@@ -56,6 +57,10 @@ namespace Monopol
         }
         public bool[] SetoviPolja { get; set; }
 
+        public List<Polje> Nekretnine
+        {
+            get { return nekretnine; }
+        }
         public Polje TrenutnoPolje { get { return trenutnoPolje; } set { trenutnoPolje = value; } }
         public int Novac { get { return novac; } set { novac = value; } }
         public bool UZatvoru { get; set; }

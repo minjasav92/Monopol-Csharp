@@ -39,6 +39,7 @@
             lblIspisPoteza = new Label();
             lblIspisNovca = new Label();
             lblSledeciIgrac = new Label();
+            pnlNekretnine = new Panel();
             ((System.ComponentModel.ISupportInitialize)pbxTabla).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pbxKocka1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pbxKocka2).BeginInit();
@@ -47,13 +48,13 @@
             // pbxTabla
             // 
             pbxTabla.Image = Properties.Resources.tabla;
-            pbxTabla.Location = new Point(222, 2);
-            pbxTabla.Margin = new Padding(3, 2, 3, 2);
+            pbxTabla.Location = new Point(254, 3);
             pbxTabla.Name = "pbxTabla";
-            pbxTabla.Size = new Size(700, 700);
+            pbxTabla.Size = new Size(800, 933);
             pbxTabla.SizeMode = PictureBoxSizeMode.StretchImage;
             pbxTabla.TabIndex = 0;
             pbxTabla.TabStop = false;
+            pbxTabla.Click += pbxTabla_Click;
             // 
             // tmrKocka
             // 
@@ -62,10 +63,9 @@
             // 
             // btnKocke
             // 
-            btnKocke.Location = new Point(1044, 397);
-            btnKocke.Margin = new Padding(3, 2, 3, 2);
+            btnKocke.Location = new Point(1193, 529);
             btnKocke.Name = "btnKocke";
-            btnKocke.Size = new Size(82, 22);
+            btnKocke.Size = new Size(94, 29);
             btnKocke.TabIndex = 1;
             btnKocke.Text = "Baci kockicu";
             btnKocke.UseVisualStyleBackColor = true;
@@ -74,10 +74,9 @@
             // pbxKocka1
             // 
             pbxKocka1.BackColor = Color.White;
-            pbxKocka1.Location = new Point(998, 305);
-            pbxKocka1.Margin = new Padding(3, 2, 3, 2);
+            pbxKocka1.Location = new Point(1141, 407);
             pbxKocka1.Name = "pbxKocka1";
-            pbxKocka1.Size = new Size(88, 75);
+            pbxKocka1.Size = new Size(101, 100);
             pbxKocka1.TabIndex = 2;
             pbxKocka1.TabStop = false;
             pbxKocka1.Paint += pbxKocka1_Paint;
@@ -85,10 +84,9 @@
             // pbxKocka2
             // 
             pbxKocka2.BackColor = Color.White;
-            pbxKocka2.Location = new Point(1092, 305);
-            pbxKocka2.Margin = new Padding(3, 2, 3, 2);
+            pbxKocka2.Location = new Point(1248, 407);
             pbxKocka2.Name = "pbxKocka2";
-            pbxKocka2.Size = new Size(88, 75);
+            pbxKocka2.Size = new Size(101, 100);
             pbxKocka2.TabIndex = 3;
             pbxKocka2.TabStop = false;
             pbxKocka2.Paint += pbxKocka2_Paint;
@@ -100,44 +98,53 @@
             // lblIspisStanja
             // 
             lblIspisStanja.AutoSize = true;
-            lblIspisStanja.Location = new Point(33, 23);
+            lblIspisStanja.Location = new Point(38, 31);
             lblIspisStanja.Name = "lblIspisStanja";
-            lblIspisStanja.Size = new Size(0, 15);
+            lblIspisStanja.Size = new Size(0, 20);
             lblIspisStanja.TabIndex = 4;
             // 
             // lblIspisPoteza
             // 
             lblIspisPoteza.AutoSize = true;
-            lblIspisPoteza.Location = new Point(38, 11);
-            lblIspisPoteza.MinimumSize = new Size(88, 38);
+            lblIspisPoteza.Location = new Point(43, 15);
+            lblIspisPoteza.MinimumSize = new Size(101, 51);
             lblIspisPoteza.Name = "lblIspisPoteza";
-            lblIspisPoteza.Size = new Size(88, 38);
+            lblIspisPoteza.Size = new Size(101, 51);
             lblIspisPoteza.TabIndex = 5;
             // 
             // lblIspisNovca
             // 
             lblIspisNovca.AutoSize = true;
-            lblIspisNovca.Location = new Point(33, 49);
-            lblIspisNovca.MinimumSize = new Size(88, 38);
+            lblIspisNovca.Location = new Point(38, 65);
+            lblIspisNovca.MinimumSize = new Size(101, 51);
             lblIspisNovca.Name = "lblIspisNovca";
-            lblIspisNovca.Size = new Size(88, 38);
+            lblIspisNovca.Size = new Size(101, 51);
             lblIspisNovca.TabIndex = 6;
             // 
             // lblSledeciIgrac
             // 
             lblSledeciIgrac.AutoSize = true;
-            lblSledeciIgrac.Location = new Point(1044, 421);
-            lblSledeciIgrac.MinimumSize = new Size(80, 30);
+            lblSledeciIgrac.Location = new Point(1193, 561);
+            lblSledeciIgrac.MinimumSize = new Size(91, 40);
             lblSledeciIgrac.Name = "lblSledeciIgrac";
-            lblSledeciIgrac.Size = new Size(80, 30);
+            lblSledeciIgrac.Size = new Size(91, 40);
             lblSledeciIgrac.TabIndex = 7;
+            // 
+            // pnlNekretnine
+            // 
+            pnlNekretnine.Location = new Point(1098, 564);
+            pnlNekretnine.Name = "pnlNekretnine";
+            pnlNekretnine.Size = new Size(809, 479);
+            pnlNekretnine.TabIndex = 8;
+            pnlNekretnine.Paint += pnlNekretnine_Paint;
             // 
             // frmIgra
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(255, 192, 192);
-            ClientSize = new Size(1192, 525);
+            ClientSize = new Size(1924, 1055);
+            Controls.Add(pnlNekretnine);
             Controls.Add(lblSledeciIgrac);
             Controls.Add(lblIspisNovca);
             Controls.Add(lblIspisPoteza);
@@ -146,7 +153,6 @@
             Controls.Add(pbxKocka1);
             Controls.Add(btnKocke);
             Controls.Add(pbxTabla);
-            Margin = new Padding(3, 2, 3, 2);
             Name = "frmIgra";
             Text = "frmIgra";
             WindowState = FormWindowState.Maximized;
@@ -170,5 +176,6 @@
         private Label lblIspisPoteza;
         private Label lblIspisNovca;
         private Label lblSledeciIgrac;
+        private Panel pnlNekretnine;
     }
 }
