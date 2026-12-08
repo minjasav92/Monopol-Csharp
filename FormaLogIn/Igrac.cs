@@ -113,9 +113,37 @@ namespace Monopol
             bool proslaPetlja = true;
             foreach (Polje p in poljaIsteBoje)
             {
-                if (p.Vlasnik != polje.Vlasnik) proslaPetlja = false; break;
+                if (p.Vlasnik != polje.Vlasnik)
+                {
+                    proslaPetlja = false; 
+                    break;
+                }
             }
-            if (proslaPetlja)
+            if(polje.Vrsta == "Stanica") //renta za stanice se povecava za svaku novu stanicu koju posedujes
+            {
+                int novaRenta = polje.PrvaCenaRente;
+                foreach (Polje p in poljaIsteBoje) 
+                {
+                    if (p.Vlasnik == polje.Vlasnik && p != polje)
+                    {
+                        p.CenaRente *= 2;
+                        novaRenta = p.CenaRente;
+                    }
+                }
+                polje.CenaRente = novaRenta;
+            }
+            else if(polje.Vrsta == "Komunalija")
+            {
+                if (poljaIsteBoje[(poljaIsteBoje.IndexOf(polje) + 1) % 2].Vlasnik != polje.Vlasnik)
+                {
+                    polje.CenaRente = 4; //sa ovim mnozimo rezultat sa kockice
+                }
+                else
+                {
+                    polje.CenaRente = 10;
+                }
+            }
+            else if (proslaPetlja && polje.CenaRente == polje.PrvaCenaRente)
             {
                 foreach (Polje p in poljaIsteBoje) p.CenaRente *= 2;//duplo veca kad ima set polja
             }

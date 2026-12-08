@@ -38,12 +38,12 @@
             lblIspisStanja = new Label();
             lblIspisPoteza = new Label();
             lblIspisNovca = new Label();
-            lblSledeciIgrac = new Label();
             pnlNekretnine = new Panel();
             btnPlati50 = new Button();
             btnIskoristiKarticu = new Button();
             btnkupiKucicuHotel = new Button();
             lbxNekretnine = new ListBox();
+            lblKarticeZaZatvor = new Label();
             ((System.ComponentModel.ISupportInitialize)pbxTabla).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pbxKocka1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pbxKocka2).BeginInit();
@@ -100,6 +100,7 @@
             // 
             // tmrKretanje
             // 
+            tmrKretanje.Interval = 200;
             tmrKretanje.Tick += tmrKretanje_Tick;
             // 
             // lblIspisStanja
@@ -127,15 +128,6 @@
             lblIspisNovca.Name = "lblIspisNovca";
             lblIspisNovca.Size = new Size(88, 38);
             lblIspisNovca.TabIndex = 6;
-            // 
-            // lblSledeciIgrac
-            // 
-            lblSledeciIgrac.AutoSize = true;
-            lblSledeciIgrac.Location = new Point(68, 364);
-            lblSledeciIgrac.MinimumSize = new Size(80, 30);
-            lblSledeciIgrac.Name = "lblSledeciIgrac";
-            lblSledeciIgrac.Size = new Size(80, 30);
-            lblSledeciIgrac.TabIndex = 7;
             // 
             // pnlNekretnine
             // 
@@ -186,18 +178,27 @@
             lbxNekretnine.Size = new Size(204, 79);
             lbxNekretnine.TabIndex = 12;
             // 
+            // lblKarticeZaZatvor
+            // 
+            lblKarticeZaZatvor.AutoSize = true;
+            lblKarticeZaZatvor.Location = new Point(33, 116);
+            lblKarticeZaZatvor.MinimumSize = new Size(88, 38);
+            lblKarticeZaZatvor.Name = "lblKarticeZaZatvor";
+            lblKarticeZaZatvor.Size = new Size(88, 38);
+            lblKarticeZaZatvor.TabIndex = 13;
+            // 
             // frmIgra
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(255, 192, 192);
             ClientSize = new Size(1370, 749);
+            Controls.Add(lblKarticeZaZatvor);
             Controls.Add(lbxNekretnine);
             Controls.Add(btnkupiKucicuHotel);
             Controls.Add(btnIskoristiKarticu);
             Controls.Add(btnPlati50);
             Controls.Add(pnlNekretnine);
-            Controls.Add(lblSledeciIgrac);
             Controls.Add(lblIspisNovca);
             Controls.Add(lblIspisPoteza);
             Controls.Add(lblIspisStanja);
@@ -229,12 +230,12 @@
         private Label lblIspisStanja;
         private Label lblIspisPoteza;
         private Label lblIspisNovca;
-        private Label lblSledeciIgrac;
         private Panel pnlNekretnine;
         private Button btnPlati50;
         private Button btnIskoristiKarticu;
         private Button button1;
         private Button btnkupiKucicuHotel;
         private ListBox lbxNekretnine;
+        private Label lblKarticeZaZatvor;
     }
 }

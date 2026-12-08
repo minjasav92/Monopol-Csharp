@@ -39,7 +39,7 @@ namespace Monopol
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message);
+                MessageBox.Show(ex.Message, "Greska", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
         void SelektujNovi(PictureBox pbxSad, PictureBox pbxProsli)
@@ -172,7 +172,8 @@ namespace Monopol
         {
             if (listaIgraca.Count < 2)
             {
-                MessageBox.Show("Za početak igre potrebno je najmanje 2 igrača!");
+                MessageBox.Show("Za početak igre potrebno je najmanje 2 igrača!", "Greska", 
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
             frmIgra forma = new frmIgra(listaIgraca);
