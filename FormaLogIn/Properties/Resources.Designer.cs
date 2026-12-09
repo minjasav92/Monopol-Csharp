@@ -93,6 +93,16 @@ namespace Monopol.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap IMG_9140__1_ {
+            get {
+                object obj = ResourceManager.GetObject("IMG_9140 (1)", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap kuca {
             get {
                 object obj = ResourceManager.GetObject("kuca", resourceCulture);
@@ -117,6 +127,15 @@ namespace Monopol.Properties {
             get {
                 object obj = ResourceManager.GetObject("monopol_logo", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.IO.UnmanagedMemoryStream similar to System.IO.MemoryStream.
+        /// </summary>
+        internal static System.IO.UnmanagedMemoryStream muzikica {
+            get {
+                return ResourceManager.GetStream("muzikica", resourceCulture);
             }
         }
         

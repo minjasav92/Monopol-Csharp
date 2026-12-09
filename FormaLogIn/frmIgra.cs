@@ -485,18 +485,19 @@ namespace Monopol
             Igrac potencijalniPobednik = Pobednik();
             if (potencijalniPobednik != null)
             {
-                KrajIgre();
+                KrajIgre(potencijalniPobednik);
                 return;
             }
             naPotezu = (naPotezu + 1) % igraci.Count;
+            while (igraci[naPotezu].NemaPara)
+            {
+                naPotezu = (naPotezu + 1) % igraci.Count;
+            }
             kolikoDuplih = 0;
             btnKocke.Enabled = true;
             dodatnoBacanje = false;
             lbxNekretnine.Items.Clear();
-            for (int i = 0; i < igraci[naPotezu].Nekretnine.Count; i++)
-            {
-                lbxNekretnine.Items.Add(igraci[naPotezu].Nekretnine[i].Naziv);
-            }
+            foreach (Polje p in igraci[naPotezu].SetNekretnina) lbxNekretnine.Items.Add(p);
             PrikaziStanjeIgraca();
         }
 
@@ -660,7 +661,7 @@ namespace Monopol
                 int y = (i / kolone) * (visina + razmak);
                 Polje kartica = igraci[naPotezu].Nekretnine[i];
 
-                NacrtajKarticu(g, x, y, kartica);   // tvoja metoda
+                NacrtajKarticu(g, x, y, kartica);  
             }
         }
         public void NacrtajKarticu(Graphics g, int x, int y, Polje kartica)
@@ -702,6 +703,7 @@ namespace Monopol
                         p.BrojHotela = 0;
                     }
                     i.Nekretnine.Clear();
+                    i.SetNekretnina.Clear();
                     i.Pbx.Visible = false;
                     MessageBox.Show(i.Ime + " je bankrotirao!", "Bankrot",
                         MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
@@ -723,10 +725,10 @@ namespace Monopol
             if (prezivljavaju > 1) return null;
             return pobednik;
         }
-        void KrajIgre()
+        void KrajIgre(Igrac p)
         {
             btnKocke.Enabled = false;
-            Form kraj = new Form();
+            Kraj kraj = new Kraj(p);
             kraj.ShowDialog();
             this.Close();
         }
@@ -741,19 +743,8 @@ namespace Monopol
                     MessageBoxButtons.OK, MessageBoxIcon.Error); 
                 return;
             }
-            Polje nekretnina = igraci[naPotezu].Nekretnine[indeksNekretnine];
-            if(nekretnina.Vrsta == "Stanica" || nekretnina.Vrsta == "Komunalija")
-            {
-                MessageBox.Show("Ne mozete postaviti kucicu na zeleznicku stanicu ili komunaliju.",
-                    "Greska", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
-            if (nekretnina.CenaRente == nekretnina.PrvaCenaRente)
-            {
-                MessageBox.Show("Ne mozete postaviti kucicu na ovo polje. Kako biste postavili kucicu morate imati ceo set polja ove boje.", 
-                    "Greska", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
+            Polje nekretnina = (Polje)lbxNekretnine.SelectedItem;
+    
             if (nekretnina.BrojHotela > 0)
             {
                 MessageBox.Show("Ne mozete postaviti hotel na ovo polje. Na jednom polju ne sme postojati vise od jednog hotela.",
@@ -770,7 +761,13 @@ namespace Monopol
                     return;
                 }
             }
-            if(nekretnina.BrojKuca == 4)
+            if (igraci[naPotezu].Novac < nekretnina.CenaKucaIHotela)
+            {
+                MessageBox.Show("Nemate dovoljno novca za gradnju. Cena je " + nekretnina.CenaKucaIHotela + ".",
+                    "Greska", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+            if (nekretnina.BrojKuca == 4)
             {
                 nekretnina.DodajHotel(nekretnina.SveCeneRente[5]);
                 PrikaziStanjeIgraca();
@@ -779,9 +776,62 @@ namespace Monopol
             nekretnina.DodajKucicu(nekretnina.SveCeneRente[nekretnina.BrojKuca + 1]);
             PrikaziStanjeIgraca();
         }
-        void NacrtajKucice(int brKucica, Polje polje)
+        void NacrtajKucice(int brKucica,Panel e)
         {
+            Graphics g = e.CreateGraphics();
+            int x, y;
+            int duzinaX=90, duzinaY=50;
+            SolidBrush cetka = new SolidBrush(Color.DarkGreen);
             
+            for (int i = 1; i <= brKucica; i++) 
+            {
+                if (i > 2)
+                {
+                    y = 70;
+                }
+                else 
+                {
+                    y = 0;
+                }
+                if (i % 2 == 0) x = 0;
+                else x = 130;
+                Point[] TrougaoLevo = new Point[]
+                {
+                new Point(x, y + duzinaY / 2),               
+                new Point(x + 25, y),                  
+                new Point(x + 25, y + duzinaY)          
+                };
+                Point[] TrougaoDesno = new Point[]
+                {
+                new Point(x + duzinaX, y + duzinaY / 2),    
+                new Point(x + duzinaX - 25, y),            
+                new Point(x + duzinaX - 25, y + duzinaY)
+                };
+                g.FillRectangle(cetka, x, y, duzinaX, duzinaY);
+                cetka.Color = Color.Green;
+                g.FillPolygon(cetka, TrougaoLevo);
+                g.FillPolygon(cetka, TrougaoDesno);
+                Pen olovka = new Pen(Color.Green);
+                g.DrawLine(olovka, x, y + duzinaY / 2,x + duzinaX, y + duzinaY / 2);
+
+            }
+            void NacrtajHotel (Panel e) 
+            {
+
+                Graphics g = e.CreateGraphics();
+                SolidBrush c= new SolidBrush (Color.DarkRed);
+                g.FillRectangle (c, 70, 65, 70, 50);
+                c.Color = Color.Red;
+                Point[] tacke = new Point[]
+                {
+                    new Point (105, 15),
+                    new Point (70, 65),
+                    new Point (140, 65)
+                };
+                g.FillPolygon (cetka, tacke);
+                
+            }
+
         }
     }
 }

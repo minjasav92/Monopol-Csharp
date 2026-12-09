@@ -16,6 +16,7 @@ namespace Monopol
         int novac;
         List<Polje> nekretnine;
         List<Kartica> kartice;
+        List<Polje> setNekretnina;
     
         public Igrac(string ime, string figurica, Image slikaFigurice)
         {
@@ -27,7 +28,8 @@ namespace Monopol
             UZatvoru = false;
             KrugUZatvoru= 0;
             kartice = new List<Kartica>();
-            nekretnine = new List<Polje>();//dodala sam zbog crtanja kartica jer nece zbog nulla
+            setNekretnina = new List<Polje>();
+            nekretnine = new List<Polje>();
         }
      
         public string Figurica
@@ -65,6 +67,7 @@ namespace Monopol
         public int Novac { get { return novac; } set { novac = value; } }
         public bool UZatvoru { get; set; }
         public int KrugUZatvoru { get; set; }
+        public List<Polje> SetNekretnina {get { return setNekretnina; }}
         public List<Kartica> Kartice
         {
             get { return kartice; }//moze bez set-a jer vraca referencu na listu i onda moze da se dodaju elementi i sa get
@@ -145,11 +148,17 @@ namespace Monopol
             }
             else if (proslaPetlja && polje.CenaRente == polje.PrvaCenaRente)
             {
-                foreach (Polje p in poljaIsteBoje) p.CenaRente *= 2;//duplo veca kad ima set polja
+                foreach (Polje p in poljaIsteBoje)
+                {
+                    p.CenaRente *= 2;
+                    setNekretnina.Add(p);
+                    //duplo veca kad ima set polja
+                }
+
             }
 
             return true;
         }
-
+ 
     }
 }
