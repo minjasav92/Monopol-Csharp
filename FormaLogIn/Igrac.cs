@@ -57,8 +57,6 @@ namespace Monopol
                 return info;
             }
         }
-        public bool[] SetoviPolja { get; set; }
-
         public List<Polje> Nekretnine
         {
             get { return nekretnine; }

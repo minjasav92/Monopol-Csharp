@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Linq;
+using System.Media;
 using System.Security.Cryptography;
 using System.Text;
 using System.Windows.Forms;
@@ -34,6 +35,9 @@ namespace Monopol
         int sirinaEkrana;
         bool cekaOdlukuZatvora = false;
         bool placaRentuKomunalije = false;
+        PictureBox[] pbxKucice;
+        int parking = 0;
+        SoundPlayer muzika = new SoundPlayer(Properties.Resources.husshusshuss);
 
         public frmIgra(List<Igrac> igraci)
         {
@@ -45,15 +49,38 @@ namespace Monopol
         private void frmIgra_Load(object sender, EventArgs e)
         {
             NapraviPolja();
+            //izbrisi ovo posle, samo je za testiranje
+            igraci[0].KupiPolje(poljaTable[1], poljaPoBojama[Color.Brown]);
+            igraci[0].KupiPolje(poljaTable[3], poljaPoBojama[Color.Brown]);
+
             NapraviBlagajinu();
             NapraviSanse();
             pbxKocka1.Refresh();
             pbxKocka2.Refresh();
+            float staraSirina = pbxTabla.Width;
+            float staraVisina = pbxTabla.Height;
             visinaEkrana = this.ClientSize.Height; //da bi bilo proporcionalno u odnosu na ekran
             sirinaEkrana = this.ClientSize.Width;
             pbxTabla.Height = visinaEkrana - 10;
             pbxTabla.Width = pbxTabla.Height;
+            DodajPbxZaKucice(); 
+            float skalaX = pbxTabla.Width / staraSirina;
+            float skalaY = pbxTabla.Height / staraVisina;
+            pbxKucice = [ pbxZvonko, pbxSimanovci, pbxMilos, pbxPopMihailo, pbxPopJoca,
+                pbxKetovic, pbxAna, pbxSofija, pbxPetarI, pbxLuka, pbxMladic, pbxMihailo, pbxSreten,
+                pbxLazar, pbxSavic, pbxMiona, pbxVasilije, pbxAndrej, pbxPavel, pbxDjordje, pbxAntovic,
+                pbxIvan ];
 
+            foreach (PictureBox pbx in pbxKucice) //skalira poziciju i velicinu
+            {
+                pbx.Location = new Point(pbx.Left - pbxTabla.Left, pbx.Top - pbxTabla.Top);
+                pbx.Parent = pbxTabla;
+                pbx.Left = (int)Math.Round(pbx.Left * skalaX);
+                pbx.Top = (int)Math.Round(pbx.Top * skalaY);
+                pbx.Width = (int)Math.Round(pbx.Width * skalaX);
+                pbx.Height = (int)Math.Round(pbx.Height * skalaY);
+                pbx.BackColor = Color.Transparent;
+            }
 
             //polja na donjoj strani, s desna na levo
             int x = 1;
@@ -102,6 +129,7 @@ namespace Monopol
                 PostaviFiguricu(i);
             }
             PrikaziStanjeIgraca();
+
         }
         void NapraviPolja()
         {
@@ -168,42 +196,67 @@ namespace Monopol
         void NapraviBlagajinu()
         {
             drzavnablg.Add(new Kartica("Idi do polja IDI (Uzmi 200)", "novopolje", 0));
-            drzavnablg.Add(new Kartica("IZADJI BESPLATNO IZ ZATVORA. Mozes da cuvas ovu karticu dok ti ne zatreba.", "freeizzatvora", 0));
-            drzavnablg.Add(new Kartica("IDI PRAVO U ZATVOR. Nemoj da prelazis polje IDI, nemoj da uzimas 200.", "zatvor", 10));
-            drzavnablg.Add(new Kartica("Troskovi skolovanja. Plati 50.", "novac", -50));
-            drzavnablg.Add(new Kartica("Treba da platis odrzavanje ulica: plati 40 za svaku kucu i 115 za svaki hotel koji posedujes.", "popravke", 40));
+            drzavnablg.Add(new Kartica("IZADJI BESPLATNO IZ ZATVORA. Možes da čuvas ovu karticu dok ti ne zatreba.", "freeizzatvora", 0));
+            drzavnablg.Add(new Kartica("IDI PRAVO U ZATVOR. Nemoj da prelaziš polje IDI, nemoj da uzimaš 200.", "zatvor", 10));
+            drzavnablg.Add(new Kartica("Troškovi školovanja. Plati 50.", "novac", -50));
+            drzavnablg.Add(new Kartica("Treba da platiš održavanje ulica: plati 40 za svaku kuću i 115 za svaki hotel koji poseduješ.", "popravke", 40));
             drzavnablg.Add(new Kartica("Bolnički troškovi: plati 100.", "novac", -100));
-            drzavnablg.Add(new Kartica("Troskovi lecenja: plati 50.", "novac", -50));
+            drzavnablg.Add(new Kartica("Troškovi lečenja: plati 50.", "novac", -50));
             drzavnablg.Add(new Kartica("Osvojio si drugu nagradu na izboru lepote. Uzmi 10.", "novac", 10));
-            drzavnablg.Add(new Kartica("Doslo je do greske u banci u tvoju korist. Uzmi 200.", "novac", 200));
+            drzavnablg.Add(new Kartica("Došlo je do greške u banci u tvoju korist. Uzmi 200.", "novac", 200));
             drzavnablg.Add(new Kartica("Primio si 50 od prodaje akcija.", "novac", 50));
             drzavnablg.Add(new Kartica("Uzmi 25 kao naknadu za konsultacije.", "novac", 25));
             drzavnablg.Add(new Kartica("Danas ti je rođendan. Uzmi 10 od svakog igrača.", "uzmiteodsvih", 10));
             drzavnablg.Add(new Kartica("Nasledio si 100.", "novac", 100));
             drzavnablg.Add(new Kartica("Dobio si povraćaj poreza. Uzmi 20.", "novac", 20));
-            drzavnablg.Add(new Kartica("Primili ste novac iz fonda za zivotno osiguranje. Uzmite 100.", "novac", 100));
+            drzavnablg.Add(new Kartica("Primili ste novac iz fonda za životno osiguranje. Uzmite 100.", "novac", 100));
             drzavnablg.Add(new Kartica("Primili ste novac iz fonda za odmor. Uzmite 100.", "novac", 100));
             drzavnaZaIgru = PomesajKarte(drzavnablg);
         }
         void NapraviSanse()
         {
             sanse.Add(new Kartica("Idi do najbližeg polja vodovod ili struja.", "najblizakomunalija", 0));
-            sanse.Add(new Kartica("Idi do najbliže zeleznicke stanice.", "najblizastanica", 0));
-            sanse.Add(new Kartica("Idi do najbliže zeleznicke stanice.", "najblizastanica", 0));
-            sanse.Add(new Kartica("Idi do polja Avenija cara Pavela. Ako predjes polje IDI, uzmi 200.", "novopolje", 24));
+            sanse.Add(new Kartica("Idi do najbliže železnicke stanice.", "najblizastanica", 0));
+            sanse.Add(new Kartica("Idi do najbliže železnicke stanice.", "najblizastanica", 0));
+            sanse.Add(new Kartica("Idi do polja Avenija cara Pavela. Ako predješ polje IDI, uzmi 200.", "novopolje", 24));
             sanse.Add(new Kartica("Idi do polja IDI (Uzmi 200)", "novopolje", 0));
-            sanse.Add(new Kartica("Idi do polja Blok Ketović. Ako predjes polje IDI, uzmi 200.", "novopolje", 11));
+            sanse.Add(new Kartica("Idi do polja Blok Ketović. Ako predješ polje IDI, uzmi 200.", "novopolje", 11));
             sanse.Add(new Kartica("Nastavi napred do polja Bulevar kraljice Mione.", "novopolje", 39));
-            sanse.Add(new Kartica("Idi do polja Glavna stanica 110. Ako predjes polje IDI, uzmi 200.", "novopolje", 5));
+            sanse.Add(new Kartica("Idi do polja Glavna stanica 110. Ako predješ polje IDI, uzmi 200.", "novopolje", 5));
             sanse.Add(new Kartica("Idi tri polja unazad.", "pomeri", -3));
-            sanse.Add(new Kartica("Dobio si kaznu za prekoracenje brzine. Plati 15.", "kazna", -15));
+            sanse.Add(new Kartica("Dobio si kaznu za prekoračenje brzine. Plati 15.", "kazna", -15));
             sanse.Add(new Kartica("Izabran si za predsednika odbora. Plati svakom igraču 50.", "platisvima", 50));
-            sanse.Add(new Kartica("Treba da izvrsis popravke na svim svojim objektima: za svaku kucu plati 25, za svaki hotel plati 100.", "popravke", 25));//mnozice se  sa 4, jer ne mogu da prosledim oba
-            sanse.Add(new Kartica("IDI PRAVO U ZATVOR. Nemoj da prelazis polje IDI, nemoj da uzimas 200.", "zatvor", 10));
-            sanse.Add(new Kartica("Banka ti placa dividendu od 50.", "novac", 50));
-            sanse.Add(new Kartica("Vreme je da naplatis kiriju za svoju zgradu. Uzmi 150.", "novac", 150));
-            sanse.Add(new Kartica("IZADJI BESPLATNO IZ ZATVORA. Mozes da cuvas ovu karticu dok ti ne zatreba.", "freeizzatvora", 0));
+            sanse.Add(new Kartica("Treba da izvršiš popravke na svim svojim objektima: za svaku kuću plati 25, za svaki hotel plati 100.", "popravke", 25));//mnozice se  sa 4, jer ne mogu da prosledim oba
+            sanse.Add(new Kartica("IDI PRAVO U ZATVOR. Nemoj da prelaziš polje IDI, nemoj da uzimaš 200.", "zatvor", 10));
+            sanse.Add(new Kartica("Banka ti plaća dividendu od 50.", "novac", 50));
+            sanse.Add(new Kartica("Vreme je da naplatiš kiriju za svoju zgradu. Uzmi 150.", "novac", 150));
+            sanse.Add(new Kartica("IZADJI BESPLATNO IZ ZATVORA. Možeš da čuvaš ovu karticu dok ti ne zatreba.", "freeizzatvora", 0));
             sanseZaIgru = PomesajKarte(sanse);
+        }
+        void DodajPbxZaKucice() //da bi bile transparentne u odnosu na tablu
+        {
+            pbxTabla.Controls.Add(pbxPopJoca);
+            pbxTabla.Controls.Add(pbxPopMihailo);
+            pbxTabla.Controls.Add(pbxMilos);
+            pbxTabla.Controls.Add(pbxSimanovci);
+            pbxTabla.Controls.Add(pbxZvonko);
+            pbxTabla.Controls.Add(pbxKetovic);
+            pbxTabla.Controls.Add(pbxAna);
+            pbxTabla.Controls.Add(pbxSofija);
+            pbxTabla.Controls.Add(pbxPetarI);
+            pbxTabla.Controls.Add(pbxLuka);
+            pbxTabla.Controls.Add(pbxMladic);
+            pbxTabla.Controls.Add(pbxVasilije);
+            pbxTabla.Controls.Add(pbxAndrej);
+            pbxTabla.Controls.Add(pbxPavel);
+            pbxTabla.Controls.Add(pbxDjordje);
+            pbxTabla.Controls.Add(pbxAntovic);
+            pbxTabla.Controls.Add(pbxIvan);
+            pbxTabla.Controls.Add(pbxMihailo);
+            pbxTabla.Controls.Add(pbxSreten);
+            pbxTabla.Controls.Add(pbxLazar);
+            pbxTabla.Controls.Add(pbxSavic);
+            pbxTabla.Controls.Add(pbxMiona);
         }
         #endregion
 
@@ -298,12 +351,7 @@ namespace Monopol
                 int cena = (kocka1 + kocka2) * igraci[naPotezu].TrenutnoPolje.CenaRente;
                 igraci[naPotezu].TrenutnoPolje.Vlasnik.Novac += cena;
                 igraci[naPotezu].Novac -= cena;
-                MessageBox.Show($"Platili ste {cena} igracu {igraci[naPotezu].TrenutnoPolje.Vlasnik.Ime}.");
-                /*if (igrac.NemaPara)
-                {
-                    ProveriBankrot();
-                    KrajPoteza();
-                }*/
+                MessageBox.Show($"Platili ste {cena} igraču {igraci[naPotezu].TrenutnoPolje.Vlasnik.Ime}.");
                 return;
             }
             if (!igrac.UZatvoru)
@@ -368,6 +416,7 @@ namespace Monopol
             if (preostaliKoraci == 0)
             {
                 tmrKretanje.Stop();
+                muzika.Stop();
                 ProveraPolja();
                 if (placaRentuKomunalije) return; //ako placa rentu ne krece se
                 if (igrac.UZatvoru || igrac.NemaPara)//i ako je bankrotirao
@@ -406,6 +455,7 @@ namespace Monopol
         void PomeriIgraca(int koraka)
         {
             preostaliKoraci = koraka;
+            muzika.PlayLooping();
             tmrKretanje.Start();
         }
 
@@ -416,11 +466,10 @@ namespace Monopol
         {
             Igrac igrac = igraci[naPotezu];
             Polje polje = igrac.TrenutnoPolje;
-            pnlPrikazHotelaKuca.Refresh();
             if (presaoIDI)
             {
                 igrac.Novac += 200;
-                MessageBox.Show("Presli ste polje IDI, dobijate 200 :)", "Dobili ste novac!");
+                MessageBox.Show("Prešli ste polje IDI, dobijate 200 :)", "Dobili ste novac!");
                 presaoIDI = false;
             }
             if (polje.Indeks == 30)            // IDI U ZATVOR
@@ -445,7 +494,7 @@ namespace Monopol
                     else if (polje.Vlasnik != igrac)
                     {
                         polje.Naplati(igrac);
-                        MessageBox.Show($"Stali ste na polje igraca {polje.Vlasnik.Ime}! Placate im {polje.CenaRente}.",
+                        MessageBox.Show($"Stali ste na polje igraca {polje.Vlasnik.Ime}! Plaćate im {polje.CenaRente}.",
                             "Renta", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     }
                     break;
@@ -463,7 +512,7 @@ namespace Monopol
                     else if (polje.Vlasnik != igrac)
                     {
                         placaRentuKomunalije = true;
-                        MessageBox.Show($"Stali ste na polje igraca {polje.Vlasnik.Ime}! Bacate kockice i placate im {polje.CenaRente} puta vecu vrednost.",
+                        MessageBox.Show($"Stali ste na polje igraca {polje.Vlasnik.Ime}! Bacate kockice i plaćate im {polje.CenaRente} puta veću vrednost.",
                             "Renta", MessageBoxButtons.OK, MessageBoxIcon.Information);
                         btnKocke_Click(null, null);
                         btnKocke.Enabled = true;
@@ -478,6 +527,18 @@ namespace Monopol
                     break;
                 case "Državna Blagajna":
                     IzvuciKarticu(igrac, drzavnaZaIgru, "Državna blagajna");
+                    break;
+                case "Parking":
+                    if (parking > 0)
+                    {
+                        igrac.Novac += parking;
+                        MessageBox.Show("Besplatan parking! Dobijate nesto novca", "Parking");
+                        parking = 0;
+                    }
+                    else
+                    {
+                        MessageBox.Show("Besplatan parking! Kasa je prazna.", "Parking");
+                    }
                     break;
             }
             ProveriBankrot();
@@ -499,7 +560,7 @@ namespace Monopol
             btnKocke.Enabled = true;
             dodatnoBacanje = false;
             lbxNekretnine.Items.Clear();
-            foreach (Polje p in igraci[naPotezu].SetNekretnina) lbxNekretnine.Items.Add(p);
+            foreach (Polje p in igraci[naPotezu].SetNekretnina) lbxNekretnine.Items.Add(p.Naziv);
             PrikaziStanjeIgraca();
         }
 
@@ -561,6 +622,7 @@ namespace Monopol
                     break;
                 case "kazna":
                     igrac.Novac += karta.Vrednost;
+                    parking -= karta.Vrednost;
                     break;
                 case "novopolje":
                     NovoPolje(igrac, karta.Vrednost);
@@ -601,16 +663,17 @@ namespace Monopol
                     }
                     break;
                 case "popravke":
+                    int naParking = 0;
                     if (igrac.Pozicija == 2 || igrac.Pozicija == 17 || igrac.Pozicija == 33) //drzavna blagajna
                     {
-                        igrac.Novac -= igrac.UkupanBrojKuca * 40;
-                        igrac.Novac -= igrac.UkupanBrojHotela * 115;
+                        naParking = igrac.UkupanBrojKuca * 40 + igrac.UkupanBrojHotela * 115;
                     }
                     else //sansa
                     {
-                        igrac.Novac -= igrac.UkupanBrojKuca * 25;
-                        igrac.Novac -= igrac.UkupanBrojHotela * 100;
+                        naParking = igrac.UkupanBrojKuca * 25 + igrac.UkupanBrojHotela * 100;
                     }
+                    parking += naParking;
+                    igrac.Novac -= naParking;
                     break;
             }
         }
@@ -688,6 +751,9 @@ namespace Monopol
             lblIspisNovca.Text = $"Trenutno stanje novca: {igraci[naPotezu].Novac}";
             lblKarticeZaZatvor.Text = $"Broj kartica za izlazak\n iz zatvora: {igraci[naPotezu].Kartice.Count}";
             pnlNekretnine.Refresh();
+            Invalidate();//nesto od ova tri radi da bi se crtale kucice lepo svaki put ali nz koje i vise sam umorna tkd tjt ostace sva tri
+            Refresh();
+            Update();
         }
 
         #region Kraj
@@ -736,120 +802,208 @@ namespace Monopol
         }
         #endregion
 
+        #region Kucice
         private void btnkupiKucicuHotel_Click(object sender, EventArgs e)
         {
             int indeksNekretnine = lbxNekretnine.SelectedIndex;
             if (indeksNekretnine == -1)
             {
-                MessageBox.Show("Niste selektovali nekretninu na kojoj zelite da gradite", "Greska",
+                MessageBox.Show("Niste selektovali nekretninu na kojoj želite da gradite", "Greška",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
-            Polje nekretnina = (Polje)lbxNekretnine.SelectedItem;
+            Polje nekretnina = igraci[naPotezu].SetNekretnina[lbxNekretnine.SelectedIndex];
 
             if (nekretnina.BrojHotela > 0)
             {
-                MessageBox.Show("Ne mozete postaviti hotel na ovo polje. Na jednom polju ne sme postojati vise od jednog hotela.",
-                    "Greska", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Ne možete postaviti hotel na ovo polje. Na jednom polju ne sme postojati više od jednog hotela.",
+                    "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
             foreach (Polje p in poljaPoBojama[nekretnina.Boja])
             {
                 if (p.BrojKuca < nekretnina.BrojKuca)
                 {
-                    MessageBox.Show("Ne mozete postaviti kucicu na ovo polje. Kucice moraju biti ravnomerno " +
-                    "rasporedjene po poljima iste boje. (npr ne sme postojati set polja ne kome su kucice" +
-                    "rasporedjene 2 2 4 vec mora biti 2 3 3", "Greska", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("Ne možete postaviti kućicu na ovo polje. Kućice moraju biti ravnomerno " +
+                    "rasporedjene po poljima iste boje. (npr ne sme postojati set polja ne kome su kućice" +
+                    "rasporedjene 2 2 4 vec mora biti 2 3 3", "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
             }
             if (igraci[naPotezu].Novac < nekretnina.CenaKucaIHotela)
             {
                 MessageBox.Show("Nemate dovoljno novca za gradnju. Cena je " + nekretnina.CenaKucaIHotela + ".",
-                    "Greska", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
             if (nekretnina.BrojKuca == 4)
             {
                 nekretnina.DodajHotel(nekretnina.SveCeneRente[5]);
-                pnlPrikazHotelaKuca.Refresh();
                 PrikaziStanjeIgraca();
                 return;
             }
             nekretnina.DodajKucicu(nekretnina.SveCeneRente[nekretnina.BrojKuca + 1]);
-            pnlPrikazHotelaKuca.Refresh();
             PrikaziStanjeIgraca();
         }
-        void NacrtajKucice(int brKucica, Graphics g)
+        void NacrtajKucice(int brKucica, Graphics g, int indeksPolja, object sender)
         {
-
-            int x, y;
-            int duzinaX = 90, duzinaY = 50;
-            SolidBrush cetka = new SolidBrush(Color.DarkGreen);
-
-            for (int i = 1; i <= brKucica; i++)
+            PictureBox pbx = (PictureBox)sender;
+            SolidBrush cetkaSpolja = new SolidBrush(Color.DarkGreen);
+            SolidBrush cetkaUnutra = new SolidBrush(Color.Green);
+            for (int i = 0; i < brKucica; i++)
             {
-                if (i > 2)
+                if (indeksPolja < 10 || (indeksPolja > 20 && indeksPolja < 30))//horizontalna polja
                 {
-                    y = 70;
+                    g.FillRectangle(cetkaSpolja, i * pbx.Width / 4, 0, pbx.Height, pbx.Height);
+                    g.FillRectangle(cetkaUnutra, i * pbx.Width / 4 + 1, 1, pbx.Height - 2, pbx.Height - 2);
                 }
                 else
                 {
-                    y = 0;
+                    g.FillRectangle(cetkaSpolja, 0, i * pbx.Height / 4, pbx.Width, pbx.Width);
+                    g.FillRectangle(cetkaUnutra, 1, i * pbx.Height / 4 + 1, pbx.Width - 2, pbx.Width - 2);
                 }
-                if (i % 2 == 0) x = 0;
-                else x = 130;
-                Point[] TrougaoLevo = new Point[]
-                {
-                new Point(x, y + duzinaY / 2),
-                new Point(x + 25, y),
-                new Point(x + 25, y + duzinaY)
-                };
-                Point[] TrougaoDesno = new Point[]
-                {
-                new Point(x + duzinaX, y + duzinaY / 2),
-                new Point(x + duzinaX - 25, y),
-                new Point(x + duzinaX - 25, y + duzinaY)
-                };
-                g.FillRectangle(cetka, x, y, duzinaX, duzinaY);
-                cetka.Color = Color.Green;
-                g.FillPolygon(cetka, TrougaoLevo);
-                g.FillPolygon(cetka, TrougaoDesno);
-                Pen olovka = new Pen(Color.Green);
-                g.DrawLine(olovka, x, y + duzinaY / 2, x + duzinaX, y + duzinaY / 2);
-
             }
-
-
         }
-        void NacrtajHotel(Graphics g)
+        void NacrtajHotel(Graphics g, int indeksPolja, object sender)
         {
-
-            SolidBrush c = new SolidBrush(Color.DarkRed);
-            g.FillRectangle(c, 70, 65, 70, 50);
-            c.Color = Color.Red;
-            Point[] tacke = new Point[]
+            PictureBox pbx = (PictureBox)sender;
+            SolidBrush cetkaSpolja = new SolidBrush(Color.DarkRed);
+            SolidBrush cetkaUnutra = new SolidBrush(Color.Red);
+            if (indeksPolja < 10 || (indeksPolja > 20 && indeksPolja < 30))
             {
-                    new Point (105, 15),
-                    new Point (70, 65),
-                    new Point (140, 65)
-            };
-            g.FillPolygon(c, tacke);
-
+                g.FillRectangle(cetkaSpolja, pbx.Width / 4, 0, pbx.Height, pbx.Height);
+                g.FillRectangle(cetkaUnutra, pbx.Width / 4 + 1, 1, pbx.Height - 2, pbx.Height - 2);
+            }
+            else
+            {
+                g.FillRectangle(cetkaSpolja, 0, pbx.Height / 4, pbx.Width, pbx.Width);
+                g.FillRectangle(cetkaUnutra, 1, pbx.Height / 4 + 1, pbx.Width - 2, pbx.Width - 2);
+            }
         }
         private void lbxNekretnine_SelectedIndexChanged(object sender, EventArgs e)// da se refresuje
         {
-            pnlPrikazHotelaKuca.Refresh();
+            PrikaziStanjeIgraca();
         }
 
-        private void pnlPrikazHotelaKuca_Paint(object sender, PaintEventArgs e)
+        void NacrtajKucicuIliHotel(int indeksPolja, object sender, PaintEventArgs e)
         {
-            Polje polje = igraci[naPotezu].TrenutnoPolje;
+            Polje polje = poljaTable[indeksPolja];
 
             if (polje.BrojHotela > 0)
-                NacrtajHotel(e.Graphics);
+                NacrtajHotel(e.Graphics, indeksPolja, sender);
             else
-                NacrtajKucice(polje.BrojKuca, e.Graphics);
+                NacrtajKucice(polje.BrojKuca, e.Graphics, indeksPolja, sender);
         }
+        private void pbxPopJoca_Paint(object sender, PaintEventArgs e)
+        {
+            NacrtajKucicuIliHotel(1, sender, e);
+        }
+
+        private void pbxPopMihailo_Paint(object sender, PaintEventArgs e)
+        {
+            NacrtajKucicuIliHotel(3, sender, e);
+        }
+
+        private void pbxMilos_Paint(object sender, PaintEventArgs e)
+        {
+            NacrtajKucicuIliHotel(6, sender, e);
+        }
+
+        private void pbxSimanovci_Paint(object sender, PaintEventArgs e)
+        {
+            NacrtajKucicuIliHotel(8, sender, e);
+        }
+
+        private void pbxZvonko_Paint(object sender, PaintEventArgs e)
+        {
+            NacrtajKucicuIliHotel(9, sender, e);
+        }
+
+        private void pbxKetovic_Paint(object sender, PaintEventArgs e)
+        {
+            NacrtajKucicuIliHotel(11, sender, e);
+        }
+
+        private void pbxAna_Paint(object sender, PaintEventArgs e)
+        {
+            NacrtajKucicuIliHotel(13, sender, e);
+        }
+
+        private void pbxSofija_Paint(object sender, PaintEventArgs e)
+        {
+            NacrtajKucicuIliHotel(14, sender, e);
+        }
+
+        private void pbxPetarI_Paint(object sender, PaintEventArgs e)
+        {
+            NacrtajKucicuIliHotel(16, sender, e);
+        }
+
+        private void pbxLuka_Paint(object sender, PaintEventArgs e)
+        {
+            NacrtajKucicuIliHotel(18, sender, e);
+        }
+
+        private void pbxMladic_Paint(object sender, PaintEventArgs e)
+        {
+            NacrtajKucicuIliHotel(19, sender, e);
+        }
+
+        private void pbxVasilije_Paint(object sender, PaintEventArgs e)
+        {
+            NacrtajKucicuIliHotel(21, sender, e);
+        }
+
+        private void pbxAndrej_Paint(object sender, PaintEventArgs e)
+        {
+            NacrtajKucicuIliHotel(23, sender, e);
+        }
+
+        private void pbxPavel_Paint(object sender, PaintEventArgs e)
+        {
+            NacrtajKucicuIliHotel(24, sender, e);
+        }
+
+        private void pbxDjordje_Paint(object sender, PaintEventArgs e)
+        {
+            NacrtajKucicuIliHotel(26, sender, e);
+        }
+
+        private void pbxAntovic_Paint(object sender, PaintEventArgs e)
+        {
+            NacrtajKucicuIliHotel(27, sender, e);
+        }
+
+        private void pbxIvan_Paint(object sender, PaintEventArgs e)
+        {
+            NacrtajKucicuIliHotel(29, sender, e);
+        }
+
+        private void pbxMihailo_Paint(object sender, PaintEventArgs e)
+        {
+            NacrtajKucicuIliHotel(31, sender, e);
+        }
+
+        private void pbxSreten_Paint(object sender, PaintEventArgs e)
+        {
+            NacrtajKucicuIliHotel(32, sender, e);
+        }
+
+        private void pbxLazar_Paint(object sender, PaintEventArgs e)
+        {
+            NacrtajKucicuIliHotel(34, sender, e);
+        }
+
+        private void pbxSavic_Paint(object sender, PaintEventArgs e)
+        {
+            NacrtajKucicuIliHotel(37, sender, e);
+        }
+
+        private void pbxMiona_Paint(object sender, PaintEventArgs e)
+        {
+            NacrtajKucicuIliHotel(39, sender, e);
+        }
+
+        #endregion
     }
 }
