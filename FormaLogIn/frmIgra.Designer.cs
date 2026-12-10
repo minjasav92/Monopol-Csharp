@@ -58,9 +58,10 @@
             // 
             // btnKocke
             // 
-            btnKocke.Location = new Point(78, 453);
+            btnKocke.Location = new Point(72, 268);
+            btnKocke.Margin = new Padding(3, 2, 3, 2);
             btnKocke.Name = "btnKocke";
-            btnKocke.Size = new Size(94, 29);
+            btnKocke.Size = new Size(82, 22);
             btnKocke.TabIndex = 1;
             btnKocke.Text = "Baci kockicu";
             btnKocke.UseVisualStyleBackColor = true;
@@ -69,9 +70,10 @@
             // pbxKocka1
             // 
             pbxKocka1.BackColor = Color.White;
-            pbxKocka1.Location = new Point(25, 331);
+            pbxKocka1.Location = new Point(26, 176);
+            pbxKocka1.Margin = new Padding(3, 2, 3, 2);
             pbxKocka1.Name = "pbxKocka1";
-            pbxKocka1.Size = new Size(101, 100);
+            pbxKocka1.Size = new Size(88, 75);
             pbxKocka1.TabIndex = 2;
             pbxKocka1.TabStop = false;
             pbxKocka1.Paint += pbxKocka1_Paint;
@@ -79,9 +81,10 @@
             // pbxKocka2
             // 
             pbxKocka2.BackColor = Color.White;
-            pbxKocka2.Location = new Point(133, 331);
+            pbxKocka2.Location = new Point(120, 176);
+            pbxKocka2.Margin = new Padding(3, 2, 3, 2);
             pbxKocka2.Name = "pbxKocka2";
-            pbxKocka2.Size = new Size(101, 100);
+            pbxKocka2.Size = new Size(88, 75);
             pbxKocka2.TabIndex = 3;
             pbxKocka2.TabStop = false;
             pbxKocka2.Paint += pbxKocka2_Paint;
@@ -94,44 +97,47 @@
             // lblIspisStanja
             // 
             lblIspisStanja.AutoSize = true;
-            lblIspisStanja.Location = new Point(38, 31);
+            lblIspisStanja.Font = new Font("Showcard Gothic", 9F);
+            lblIspisStanja.Location = new Point(5, 21);
             lblIspisStanja.Name = "lblIspisStanja";
-            lblIspisStanja.Size = new Size(0, 20);
+            lblIspisStanja.Size = new Size(0, 15);
             lblIspisStanja.TabIndex = 4;
             // 
             // lblIspisPoteza
             // 
             lblIspisPoteza.AutoSize = true;
-            lblIspisPoteza.Location = new Point(43, 15);
-            lblIspisPoteza.MinimumSize = new Size(101, 51);
+            lblIspisPoteza.Font = new Font("Showcard Gothic", 9F);
+            lblIspisPoteza.Location = new Point(10, 9);
+            lblIspisPoteza.MinimumSize = new Size(88, 38);
             lblIspisPoteza.Name = "lblIspisPoteza";
-            lblIspisPoteza.Size = new Size(101, 51);
+            lblIspisPoteza.Size = new Size(88, 38);
             lblIspisPoteza.TabIndex = 5;
             // 
             // lblIspisNovca
             // 
             lblIspisNovca.AutoSize = true;
-            lblIspisNovca.Location = new Point(25, 65);
-            lblIspisNovca.MinimumSize = new Size(101, 51);
+            lblIspisNovca.Font = new Font("Showcard Gothic", 9F);
+            lblIspisNovca.Location = new Point(10, 47);
+            lblIspisNovca.MinimumSize = new Size(88, 38);
             lblIspisNovca.Name = "lblIspisNovca";
-            lblIspisNovca.Size = new Size(101, 51);
+            lblIspisNovca.Size = new Size(88, 38);
             lblIspisNovca.TabIndex = 6;
             // 
             // pnlNekretnine
             // 
             pnlNekretnine.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            pnlNekretnine.Location = new Point(1093, 65);
+            pnlNekretnine.Location = new Point(951, 49);
+            pnlNekretnine.Margin = new Padding(3, 2, 3, 2);
             pnlNekretnine.Name = "pnlNekretnine";
-            pnlNekretnine.Size = new Size(446, 813);
+            pnlNekretnine.Size = new Size(390, 610);
             pnlNekretnine.TabIndex = 8;
             pnlNekretnine.Paint += pnlNekretnine_Paint;
             // 
             // btnPlati50
             // 
-            btnPlati50.Location = new Point(43, 825);
-            btnPlati50.Margin = new Padding(3, 4, 3, 4);
+            btnPlati50.Location = new Point(42, 547);
             btnPlati50.Name = "btnPlati50";
-            btnPlati50.Size = new Size(163, 71);
+            btnPlati50.Size = new Size(143, 53);
             btnPlati50.TabIndex = 9;
             btnPlati50.Text = "Plati 50 da izadjes iz zatvora";
             btnPlati50.UseVisualStyleBackColor = true;
@@ -140,10 +146,9 @@
             // 
             // btnIskoristiKarticu
             // 
-            btnIskoristiKarticu.Location = new Point(43, 916);
-            btnIskoristiKarticu.Margin = new Padding(3, 4, 3, 4);
+            btnIskoristiKarticu.Location = new Point(42, 615);
             btnIskoristiKarticu.Name = "btnIskoristiKarticu";
-            btnIskoristiKarticu.Size = new Size(163, 71);
+            btnIskoristiKarticu.Size = new Size(143, 53);
             btnIskoristiKarticu.TabIndex = 10;
             btnIskoristiKarticu.Text = "Iskoristi karticu za izlazak iz zatvora";
             btnIskoristiKarticu.UseVisualStyleBackColor = true;
@@ -152,10 +157,9 @@
             // 
             // btnkupiKucicuHotel
             // 
-            btnkupiKucicuHotel.Location = new Point(43, 758);
-            btnkupiKucicuHotel.Margin = new Padding(3, 4, 3, 4);
+            btnkupiKucicuHotel.Location = new Point(42, 496);
             btnkupiKucicuHotel.Name = "btnkupiKucicuHotel";
-            btnkupiKucicuHotel.Size = new Size(163, 44);
+            btnkupiKucicuHotel.Size = new Size(143, 33);
             btnkupiKucicuHotel.TabIndex = 11;
             btnkupiKucicuHotel.Text = "Kupi kucicu/hotel";
             btnkupiKucicuHotel.UseVisualStyleBackColor = true;
@@ -164,36 +168,39 @@
             // lbxNekretnine
             // 
             lbxNekretnine.FormattingEnabled = true;
-            lbxNekretnine.Location = new Point(11, 622);
-            lbxNekretnine.Margin = new Padding(3, 4, 3, 4);
+            lbxNekretnine.Location = new Point(14, 394);
             lbxNekretnine.Name = "lbxNekretnine";
-            lbxNekretnine.Size = new Size(233, 104);
+            lbxNekretnine.Size = new Size(204, 79);
             lbxNekretnine.TabIndex = 12;
+            lbxNekretnine.SelectedIndexChanged += lbxNekretnine_SelectedIndexChanged;
             // 
             // lblKarticeZaZatvor
             // 
             lblKarticeZaZatvor.AutoSize = true;
-            lblKarticeZaZatvor.Location = new Point(38, 155);
-            lblKarticeZaZatvor.MinimumSize = new Size(101, 51);
+            lblKarticeZaZatvor.Font = new Font("Showcard Gothic", 9F);
+            lblKarticeZaZatvor.Location = new Point(10, 85);
+            lblKarticeZaZatvor.MinimumSize = new Size(88, 38);
             lblKarticeZaZatvor.Name = "lblKarticeZaZatvor";
-            lblKarticeZaZatvor.Size = new Size(101, 51);
+            lblKarticeZaZatvor.Size = new Size(88, 38);
             lblKarticeZaZatvor.TabIndex = 13;
             // 
             // pnlPrikazHotelaKuca
             // 
             pnlPrikazHotelaKuca.BackColor = Color.Transparent;
-            pnlPrikazHotelaKuca.Location = new Point(25, 488);
+            pnlPrikazHotelaKuca.Location = new Point(26, 294);
+            pnlPrikazHotelaKuca.Margin = new Padding(3, 2, 3, 2);
             pnlPrikazHotelaKuca.Name = "pnlPrikazHotelaKuca";
-            pnlPrikazHotelaKuca.Size = new Size(219, 118);
+            pnlPrikazHotelaKuca.Size = new Size(192, 88);
             pnlPrikazHotelaKuca.TabIndex = 15;
             pnlPrikazHotelaKuca.Paint += pnlPrikazHotelaKuca_Paint;
             // 
             // pbxTabla
             // 
             pbxTabla.Image = Properties.Resources.tabla;
-            pbxTabla.Location = new Point(269, 12);
+            pbxTabla.Location = new Point(235, 9);
+            pbxTabla.Margin = new Padding(3, 2, 3, 2);
             pbxTabla.Name = "pbxTabla";
-            pbxTabla.Size = new Size(800, 933);
+            pbxTabla.Size = new Size(700, 700);
             pbxTabla.SizeMode = PictureBoxSizeMode.StretchImage;
             pbxTabla.TabIndex = 0;
             pbxTabla.TabStop = false;
@@ -201,17 +208,17 @@
             // lblKuceHoteli
             // 
             lblKuceHoteli.AutoSize = true;
-            lblKuceHoteli.Location = new Point(11, 483);
+            lblKuceHoteli.Location = new Point(10, 362);
             lblKuceHoteli.Name = "lblKuceHoteli";
-            lblKuceHoteli.Size = new Size(0, 20);
+            lblKuceHoteli.Size = new Size(0, 15);
             lblKuceHoteli.TabIndex = 0;
             // 
             // frmIgra
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(255, 192, 192);
-            ClientSize = new Size(1566, 1055);
+            ClientSize = new Size(1370, 749);
             Controls.Add(lblKuceHoteli);
             Controls.Add(pnlPrikazHotelaKuca);
             Controls.Add(lblKarticeZaZatvor);
@@ -227,9 +234,9 @@
             Controls.Add(pbxKocka1);
             Controls.Add(btnKocke);
             Controls.Add(pbxTabla);
-            MinimizeBox = false;
+            Margin = new Padding(3, 2, 3, 2);
             Name = "frmIgra";
-            Text = "frmIgra";
+            Text = "NAJBOLJI MONOPOL";
             WindowState = FormWindowState.Maximized;
             Load += frmIgra_Load;
             ((System.ComponentModel.ISupportInitialize)pbxKocka1).EndInit();

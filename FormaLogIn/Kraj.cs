@@ -18,19 +18,18 @@ namespace Monopol
         {
             InitializeComponent();
             this.p = p;
-
+            this.Opacity = 0;
         }
-
         private void Kraj_Load(object sender, EventArgs e)
         {
-
-            SoundPlayer muzika = new SoundPlayer("muzikica.wav");
+            SoundPlayer muzika = new SoundPlayer(Properties.Resources.muzikica);
             muzika.PlayLooping();
-            this.Opacity = 0;
             Image slikaFigurice = p.SlikaFigurice;
+            pbxSlavlje.Controls.Add(pbxSlikaFigurice);
             pbxSlikaFigurice.Image = slikaFigurice;
             pbxSlikaFigurice.SizeMode = PictureBoxSizeMode.Zoom;
-            tmrIzlazak.Interval = 100;
+            lblImePobednika.Text = p.Ime;
+            tmrIzlazak.Interval = 200;
             tmrIzlazak.Start();
         }
 
@@ -45,6 +44,9 @@ namespace Monopol
             }
         }
 
- 
+        private void btnZatvori_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
     }
 }

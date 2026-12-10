@@ -686,7 +686,7 @@ namespace Monopol
         {
             lblIspisPoteza.Text = $"Na potezu je: {igraci[naPotezu].Ime}";
             lblIspisNovca.Text = $"Trenutno stanje novca: {igraci[naPotezu].Novac}";
-            lblKarticeZaZatvor.Text = $"Broj kartica za izlazak iz zatvora: {igraci[naPotezu].Kartice.Count}";
+            lblKarticeZaZatvor.Text = $"Broj kartica za izlazak\n iz zatvora: {igraci[naPotezu].Kartice.Count}";
             pnlNekretnine.Refresh();
         }
 
