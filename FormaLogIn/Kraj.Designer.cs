@@ -31,7 +31,10 @@
             components = new System.ComponentModel.Container();
             pictureBox1 = new PictureBox();
             tmrIzlazak = new System.Windows.Forms.Timer(components);
+            pbxSlikaFigurice = new PictureBox();
+            lblPobednik = new Label();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pbxSlikaFigurice).BeginInit();
             SuspendLayout();
             // 
             // pictureBox1
@@ -48,22 +51,47 @@
             // 
             tmrIzlazak.Tick += tmrIzlazak_Tick;
             // 
+            // pbxSlikaFigurice
+            // 
+            pbxSlikaFigurice.BackColor = Color.Transparent;
+            pbxSlikaFigurice.Location = new Point(343, 167);
+            pbxSlikaFigurice.Name = "pbxSlikaFigurice";
+            pbxSlikaFigurice.Size = new Size(125, 62);
+            pbxSlikaFigurice.TabIndex = 1;
+            pbxSlikaFigurice.TabStop = false;            // 
+            // lblPobednik
+            // 
+            lblPobednik.AutoSize = true;
+            lblPobednik.BackColor = Color.Transparent;
+            lblPobednik.Font = new Font("Showcard Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblPobednik.Location = new Point(333, 283);
+            lblPobednik.Name = "lblPobednik";
+            lblPobednik.Size = new Size(146, 18);
+            lblPobednik.TabIndex = 2;
+            lblPobednik.Text = "POBEDNIK IGRE JE:";
+            // 
             // Kraj
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(lblPobednik);
+            Controls.Add(pbxSlikaFigurice);
             Controls.Add(pictureBox1);
             Name = "Kraj";
             Text = "Kraj";
             Load += Kraj_Load;
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pbxSlikaFigurice).EndInit();
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
 
         private PictureBox pictureBox1;
         private System.Windows.Forms.Timer tmrIzlazak;
+        private PictureBox pbxSlikaFigurice;
+        private Label lblPobednik;
     }
 }

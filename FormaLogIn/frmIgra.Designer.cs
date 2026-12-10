@@ -120,9 +120,9 @@
             // pnlNekretnine
             // 
             pnlNekretnine.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            pnlNekretnine.Location = new Point(1385, 65);
+            pnlNekretnine.Location = new Point(1093, 65);
             pnlNekretnine.Name = "pnlNekretnine";
-            pnlNekretnine.Size = new Size(154, 813);
+            pnlNekretnine.Size = new Size(446, 813);
             pnlNekretnine.TabIndex = 8;
             pnlNekretnine.Paint += pnlNekretnine_Paint;
             // 
@@ -186,11 +186,12 @@
             pnlPrikazHotelaKuca.Name = "pnlPrikazHotelaKuca";
             pnlPrikazHotelaKuca.Size = new Size(219, 118);
             pnlPrikazHotelaKuca.TabIndex = 15;
+            pnlPrikazHotelaKuca.Paint += pnlPrikazHotelaKuca_Paint;
             // 
             // pbxTabla
             // 
             pbxTabla.Image = Properties.Resources.tabla;
-            pbxTabla.Location = new Point(273, 65);
+            pbxTabla.Location = new Point(269, 12);
             pbxTabla.Name = "pbxTabla";
             pbxTabla.Size = new Size(800, 933);
             pbxTabla.SizeMode = PictureBoxSizeMode.StretchImage;

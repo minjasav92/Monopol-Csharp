@@ -3,9 +3,10 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.Linq;
+using System.Security.Cryptography;
 using System.Text;
 using System.Windows.Forms;
-using System.Linq;
 
 namespace Monopol
 {
@@ -93,7 +94,7 @@ namespace Monopol
                 PictureBox pbx = new PictureBox();
                 pbx.Image = i.SlikaFigurice;
                 pbx.SizeMode = PictureBoxSizeMode.Zoom;
-                pbx.Size = new Size((int)(30 * visinaEkrana / (float)500), 
+                pbx.Size = new Size((int)(30 * visinaEkrana / (float)500),
                     (int)(30 * visinaEkrana / (float)500));    //posto je povecana tabla povecane su i figurice
                 pbx.BackColor = Color.Transparent;
                 pbxTabla.Controls.Add(pbx);     // dete table => providnost radi preko slike
@@ -105,7 +106,7 @@ namespace Monopol
         void NapraviPolja()
         {
             poljaTable.Add(new Polje(0, "IDI", "Start", 200, new int[1]));//cena rente ovakvih polja je 0
-            poljaTable.Add(new Polje(1, "AVENIJA POPA\n JOCE", "Nekretnina", 60, new int[]{ 2,10,30,90,160,250 }, Color.Brown));
+            poljaTable.Add(new Polje(1, "AVENIJA POPA\n JOCE", "Nekretnina", 60, new int[] { 2, 10, 30, 90, 160, 250 }, Color.Brown));
             poljaTable.Add(new Polje(2, "DRŽAVNA BLAGAJNA", "Državna Blagajna", 0, new int[1]));
             poljaTable.Add(new Polje(3, "AVENIJA POPA \nMIŠKA", "Nekretnina", 60, new int[] { 4, 20, 60, 180, 320, 450 }, Color.Brown));
             poljaTable.Add(new Polje(4, "POREZ NA PLATU", "Kazna", -150, new int[] { 0 }));
@@ -116,7 +117,7 @@ namespace Monopol
             poljaTable.Add(new Polje(9, "TRG ZVONKO \nBOGDANA", "Nekretnina", 120, new int[] { 8, 40, 100, 300, 450, 600 }, Color.LightBlue));
             poljaTable.Add(new Polje(10, "POSETA ZATVORU/ZATVOR", "Zatvor", 0, new int[1]));
             poljaTable.Add(new Polje(11, "BLOK \nKETOVIĆ", "Nekretnina", 140, new int[] { 10, 50, 150, 450, 625, 750 }, Color.HotPink));
-            poljaTable.Add(new Polje(12, "STRUJA", "Komunalija", 150,new int[] { -1 }, Color.White));//cena ce biti -1 za ovo da bi prepoznali da treba da se bacaju kockice
+            poljaTable.Add(new Polje(12, "STRUJA", "Komunalija", 150, new int[] { -1 }, Color.White));//cena ce biti -1 za ovo da bi prepoznali da treba da se bacaju kockice
             poljaTable.Add(new Polje(13, "ANA \nANŽUJSKA", "Nekretnina", 140, new int[] { 10, 50, 150, 450, 625, 750 }, Color.HotPink));
             poljaTable.Add(new Polje(14, "CARICE \nSOFIJE", "Nekretnina", 160, new int[] { 12, 60, 180, 500, 700, 900 }, Color.HotPink));
             poljaTable.Add(new Polje(15, "STANICA 207", "Stanica", 200, new int[] { 25 }, Color.LightGray));
@@ -415,6 +416,7 @@ namespace Monopol
         {
             Igrac igrac = igraci[naPotezu];
             Polje polje = igrac.TrenutnoPolje;
+            pnlPrikazHotelaKuca.Refresh();
             if (presaoIDI)
             {
                 igrac.Novac += 200;
@@ -458,12 +460,12 @@ namespace Monopol
                             MessageBox.Show("Niste imali dovoljno novca!", "KUPOVINA",
                                 MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     }
-                    else if(polje.Vlasnik != igrac)
+                    else if (polje.Vlasnik != igrac)
                     {
                         placaRentuKomunalije = true;
                         MessageBox.Show($"Stali ste na polje igraca {polje.Vlasnik.Ime}! Bacate kockice i placate im {polje.CenaRente} puta vecu vrednost.",
                             "Renta", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                        btnKocke_Click(null,null);
+                        btnKocke_Click(null, null);
                         btnKocke.Enabled = true;
                     }
                     break;
@@ -652,7 +654,7 @@ namespace Monopol
         private void pnlNekretnine_Paint(object sender, PaintEventArgs e)
         {
             Graphics g = e.Graphics;
-            int sirina = 80, visina = 110, razmak = 39;
+            int sirina = 80, visina = 110, razmak = 65;
             int kolone = (pnlNekretnine.Width + razmak) / (sirina + razmak);
 
             for (int i = 0; i < igraci[naPotezu].Nekretnine.Count; i++)
@@ -661,7 +663,7 @@ namespace Monopol
                 int y = (i / kolone) * (visina + razmak);
                 Polje kartica = igraci[naPotezu].Nekretnine[i];
 
-                NacrtajKarticu(g, x, y, kartica);  
+                NacrtajKarticu(g, x, y, kartica);
             }
         }
         public void NacrtajKarticu(Graphics g, int x, int y, Polje kartica)
@@ -730,28 +732,28 @@ namespace Monopol
             btnKocke.Enabled = false;
             Kraj kraj = new Kraj(p);
             kraj.ShowDialog();
-            this.Close();
+            this.Hide();///PROVERITI DAL JE OKEJ
         }
         #endregion
 
         private void btnkupiKucicuHotel_Click(object sender, EventArgs e)
         {
             int indeksNekretnine = lbxNekretnine.SelectedIndex;
-            if (indeksNekretnine == -1) 
+            if (indeksNekretnine == -1)
             {
-                MessageBox.Show("Niste selektovali nekretninu na kojoj zelite da gradite", "Greska", 
-                    MessageBoxButtons.OK, MessageBoxIcon.Error); 
+                MessageBox.Show("Niste selektovali nekretninu na kojoj zelite da gradite", "Greska",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
             Polje nekretnina = (Polje)lbxNekretnine.SelectedItem;
-    
+
             if (nekretnina.BrojHotela > 0)
             {
                 MessageBox.Show("Ne mozete postaviti hotel na ovo polje. Na jednom polju ne sme postojati vise od jednog hotela.",
                     "Greska", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
-            foreach(Polje p in poljaPoBojama[nekretnina.Boja])
+            foreach (Polje p in poljaPoBojama[nekretnina.Boja])
             {
                 if (p.BrojKuca < nekretnina.BrojKuca)
                 {
@@ -770,26 +772,28 @@ namespace Monopol
             if (nekretnina.BrojKuca == 4)
             {
                 nekretnina.DodajHotel(nekretnina.SveCeneRente[5]);
+                pnlPrikazHotelaKuca.Refresh();
                 PrikaziStanjeIgraca();
                 return;
             }
             nekretnina.DodajKucicu(nekretnina.SveCeneRente[nekretnina.BrojKuca + 1]);
+            pnlPrikazHotelaKuca.Refresh();
             PrikaziStanjeIgraca();
         }
-        void NacrtajKucice(int brKucica,Panel e)
+        void NacrtajKucice(int brKucica, Graphics g)
         {
-            Graphics g = e.CreateGraphics();
+
             int x, y;
-            int duzinaX=90, duzinaY=50;
+            int duzinaX = 90, duzinaY = 50;
             SolidBrush cetka = new SolidBrush(Color.DarkGreen);
-            
-            for (int i = 1; i <= brKucica; i++) 
+
+            for (int i = 1; i <= brKucica; i++)
             {
                 if (i > 2)
                 {
                     y = 70;
                 }
-                else 
+                else
                 {
                     y = 0;
                 }
@@ -797,14 +801,14 @@ namespace Monopol
                 else x = 130;
                 Point[] TrougaoLevo = new Point[]
                 {
-                new Point(x, y + duzinaY / 2),               
-                new Point(x + 25, y),                  
-                new Point(x + 25, y + duzinaY)          
+                new Point(x, y + duzinaY / 2),
+                new Point(x + 25, y),
+                new Point(x + 25, y + duzinaY)
                 };
                 Point[] TrougaoDesno = new Point[]
                 {
-                new Point(x + duzinaX, y + duzinaY / 2),    
-                new Point(x + duzinaX - 25, y),            
+                new Point(x + duzinaX, y + duzinaY / 2),
+                new Point(x + duzinaX - 25, y),
                 new Point(x + duzinaX - 25, y + duzinaY)
                 };
                 g.FillRectangle(cetka, x, y, duzinaX, duzinaY);
@@ -812,26 +816,40 @@ namespace Monopol
                 g.FillPolygon(cetka, TrougaoLevo);
                 g.FillPolygon(cetka, TrougaoDesno);
                 Pen olovka = new Pen(Color.Green);
-                g.DrawLine(olovka, x, y + duzinaY / 2,x + duzinaX, y + duzinaY / 2);
+                g.DrawLine(olovka, x, y + duzinaY / 2, x + duzinaX, y + duzinaY / 2);
 
             }
-            void NacrtajHotel (Panel e) 
-            {
 
-                Graphics g = e.CreateGraphics();
-                SolidBrush c= new SolidBrush (Color.DarkRed);
-                g.FillRectangle (c, 70, 65, 70, 50);
-                c.Color = Color.Red;
-                Point[] tacke = new Point[]
-                {
+
+        }
+        void NacrtajHotel(Graphics g)
+        {
+
+            SolidBrush c = new SolidBrush(Color.DarkRed);
+            g.FillRectangle(c, 70, 65, 70, 50);
+            c.Color = Color.Red;
+            Point[] tacke = new Point[]
+            {
                     new Point (105, 15),
                     new Point (70, 65),
                     new Point (140, 65)
-                };
-                g.FillPolygon (cetka, tacke);
-                
-            }
+            };
+            g.FillPolygon(c, tacke);
 
+        }
+        private void lbxNekretnine_SelectedIndexChanged(object sender, EventArgs e)// da se refresuje
+        {
+            pnlPrikazHotelaKuca.Refresh();
+        }
+
+        private void pnlPrikazHotelaKuca_Paint(object sender, PaintEventArgs e)
+        {
+            Polje polje = igraci[naPotezu].TrenutnoPolje;
+
+            if (polje.BrojHotela > 0)
+                NacrtajHotel(e.Graphics);
+            else
+                NacrtajKucice(polje.BrojKuca, e.Graphics);
         }
     }
 }

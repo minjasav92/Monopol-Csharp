@@ -4,12 +4,13 @@ using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Media;
+using System.IO;
 using System.Text;
 using System.Windows.Forms;
 
 namespace Monopol
 {
-    public partial class Kraj : Form
+    partial class Kraj : Form
     {
         Igrac p;
 
@@ -17,6 +18,7 @@ namespace Monopol
         {
             InitializeComponent();
             this.p = p;
+
         }
 
         private void Kraj_Load(object sender, EventArgs e)
@@ -25,6 +27,9 @@ namespace Monopol
             SoundPlayer muzika = new SoundPlayer("muzikica.wav");
             muzika.PlayLooping();
             this.Opacity = 0;
+            Image slikaFigurice = p.SlikaFigurice;
+            pbxSlikaFigurice.Image = slikaFigurice;
+            pbxSlikaFigurice.SizeMode = PictureBoxSizeMode.Zoom;
             tmrIzlazak.Interval = 100;
             tmrIzlazak.Start();
         }
@@ -39,5 +44,7 @@ namespace Monopol
                 tmrIzlazak.Stop();
             }
         }
-        }
+
+ 
+    }
 }
