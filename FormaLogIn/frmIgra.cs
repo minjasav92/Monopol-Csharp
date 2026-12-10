@@ -49,10 +49,6 @@ namespace Monopol
         private void frmIgra_Load(object sender, EventArgs e)
         {
             NapraviPolja();
-            //izbrisi ovo posle, samo je za testiranje
-            igraci[0].KupiPolje(poljaTable[1], poljaPoBojama[Color.Brown]);
-            igraci[0].KupiPolje(poljaTable[3], poljaPoBojama[Color.Brown]);
-
             NapraviBlagajinu();
             NapraviSanse();
             pbxKocka1.Refresh();
